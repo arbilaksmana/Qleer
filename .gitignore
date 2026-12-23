@@ -1,0 +1,20 @@
+# Rahasia (kunci API tidak boleh masuk repo)
+.env
+.env.*
+!.env.example
+
+# Expo / Node / iOS
+node_modules/
+.expo/
+dist/
+ios/Pods/
+*.p12
+*.mobileprovision
+
+# Data fixture mentah (gambar/screenshot berisi data pihak ketiga)
+docs/validation/fixtures-raw/
+docs/validation/interviews/*raw*
+
+# OS / editor
+.DS_Store
+.idea/

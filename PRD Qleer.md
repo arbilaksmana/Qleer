@@ -1,6 +1,6 @@
 # PRD Qleer
 
-**Status:** versi 6, disetujui Agung dan Abenk pada 24 Desember 2026.
+**Status:** versi 7, draf. Disetujui Agung, menunggu persetujuan Abenk. Versi terakhir yang disetujui keduanya adalah versi 6, 24 Desember 2026.
 
 Dokumen ini hanya membahas produk.
 
@@ -78,7 +78,8 @@ Setiap kali pengguna menangkap informasi, Qleer selalu menyamarkan data sensitif
 + Baca teks, samarkan data sensitif
 + AI membaca tugas dan waktunya
 + Berhasil dibaca?
-+ Capture tetap tersimpan: coba lagi atau isi manual
++ Pop up dengan teks yang terbaca, tanggal kosong
++ Notifikasi “Belum terbaca”
 + Jadwalkan pengingat
 + Isinya jelas?
 + Pop up bertanya ulang, dengan pilihan jawaban
@@ -96,8 +97,11 @@ Setiap kali pengguna menangkap informasi, Qleer selalu menyamarkan data sensitif
 + Jadwalkan pengingat → Isinya jelas?
 + Isinya jelas? → Pop up App Intent: ringkasan, tombol: Ya
 + Pop up App Intent: ringkasan, tombol → Pilihan pengguna
-+ Berhasil dibaca? → Capture tetap tersimpan: coba lagi atau isi manual: Tidak
-+ Capture tetap tersimpan: coba lagi atau isi manual → AI membaca tugas dan waktunya: Coba lagi
++ Berhasil dibaca? → Pop up dengan teks yang terbaca, tanggal kosong: Tidak, atau offline
++ Pop up dengan teks yang terbaca, tanggal kosong → AI membaca tugas dan waktunya: Coba lagi, atau internet kembali
++ Pop up dengan teks yang terbaca, tanggal kosong → Jadwalkan pengingat: Isi manual
++ Pop up dengan teks yang terbaca, tanggal kosong → Dihapus: Buang
++ Pop up dengan teks yang terbaca, tanggal kosong → Notifikasi “Belum terbaca”: Diabaikan, AI belum berhasil
 + Isinya jelas? → Pop up bertanya ulang, dengan pilihan jawaban: Ambigu
 + Pop up bertanya ulang, dengan pilihan jawaban → Pop up App Intent: ringkasan, tombol: Dijawab
 + Pilihan pengguna → Menunggu review: Diabaikan
@@ -107,6 +111,8 @@ Setiap kali pengguna menangkap informasi, Qleer selalu menyamarkan data sensitif
 + Menunggu review → Pengingat muncul: Selesai atau Tunda
 
 Urutan ini memastikan pengingat sudah ada walau pop up tidak sempat dijawab.
+
+Jika capture hanya berisi tautan, AI tidak dipanggil. Pop up meminta screenshot atau isian manual.
 
 ## 6. Kebutuhan fungsional
 
@@ -124,11 +130,13 @@ Urutan ini memastikan pengingat sudah ada walau pop up tidak sempat dijawab.
 | FR-10 | Mengubah judul, jenis, dan waktu | Pengingat ikut dijadwalkan ulang | US-07 |
 | FR-11 | Menyediakan Selesai dan Tunda pada pengingat | Selesai membatalkan pengingat lain. Tunda menawarkan 1 jam atau besok pukul 08.00 | US-08 |
 | FR-12 | Menghapus satu tugas, gambarnya, semua gambar, atau semua data | Gambar tersimpan sampai dihapus pengguna. Menghapus tugas ikut membatalkan pengingatnya | US-09 |
-| FR-13 | Memisahkan beberapa tugas dalam satu pesan | “Bab 2 Jumat, presentasi Senin” menghasilkan dua tugas | US-10 |
+| FR-13 | Memisahkan beberapa tugas dalam satu pesan | “Bab 2 Jumat, presentasi Senin” menghasilkan dua tugas. Setiap item bisa disimpan, diubah, atau dibuang sendiri di pop up | US-10 |
 | FR-14 | Menerima teks yang ditempel atau diketik | Diproses sama seperti capture lain | US-11 |
 | FR-15 | Mencari kata di judul, catatan, dan teks dari gambar | Item ditemukan walau katanya hanya ada di dalam gambar | US-12 |
 | FR-16 | Meminta konfirmasi ulang jika isi atau waktunya ambigu | Pop up bertanya dengan pilihan jawaban, misalnya “Jumat ini atau Jumat depan?” | US-03 |
 | FR-17 | Mengubah waktu pengingat di pop up dan di detail tugas | Pengguna bisa langsung Simpan tanpa mengubah apa pun | US-13 |
+| FR-18 | Menangani capture saat offline atau AI gagal | Pop up tetap menampilkan teks yang terbaca, dengan tanggal kosong yang bisa diisi. Jika diabaikan dan AI belum berhasil, notifikasi muncul 15 menit setelah ditangkap, walau Qleer tidak dibuka | US-04 |
+| FR-19 | Menangani capture yang hanya berisi tautan | Tautan tersimpan dan isinya tidak dibuka. Pengguna diminta memakai screenshot, mengisi manual, atau membuang | US-01 |
 
 FR-01 mendukung Share dan double tap. Versi pertama membangun cara yang paling sering dipakai saat uji Pintasan.
 
@@ -140,6 +148,8 @@ Qleer hanya mengenali dua jenis:
 - **Acara:** hal yang punya waktu mulai, seperti seminar, rapat, dan lomba.
 
 Detail di pesan yang sama masuk ke catatan item itu. Contoh: “Bab 2 kumpulin Jumat, formatnya Times New Roman 12” menjadi satu tugas dengan format di catatannya.
+
+Jika acara punya batas daftar yang belum lewat, Qleer membuat dua item: tugas “Daftar: [nama acara]” dan acaranya. Jika batasnya sudah lewat, Qleer hanya membuat acaranya, mencatat batas itu, dan memperingatkan bahwa pendaftaran sudah ditutup.
 
 ## 7. Aturan pengingat dan waktu
 
@@ -180,9 +190,27 @@ Jika ada lebih dari satu kemungkinan, Qleer bertanya lewat pop up. Selama belum 
 
 ### Acara dan Tunda
 
-Untuk acara, waktu mulai diperlakukan seperti tenggat. Jika acara juga punya batas pendaftaran, keduanya diingatkan.
+Untuk acara, waktu mulai diperlakukan seperti tenggat. Batas daftar menjadi tugas sendiri dengan pengingatnya sendiri.
 
 **Tunda** punya dua pilihan: 1 jam lagi atau besok pukul 08.00. Pilihan yang melewati tenggat tidak ditampilkan. Jika tenggat kurang dari 1 jam lagi, Tunda tidak muncul.
+
+### Capture yang belum terbaca
+
+Saat offline atau AI gagal, OCR tetap berjalan di iPhone. Pop up menampilkan teks yang terbaca dan judul sementara dari kalimat pertama. **Tanggal dan jam dibiarkan kosong, tidak ditebak.** Pengguna bisa mengisinya saat itu juga, dan AI tidak menimpa isian pengguna.
+
+Jika pop up diabaikan:
+
+- Qleer mencoba lagi saat internet kembali, selama iOS mengizinkan.
+- Jika AI belum berhasil dalam 15 menit setelah ditangkap, muncul notifikasi berisi potongan teksnya, misalnya “Belum terbaca: ‘Kumpulkan nanti jam 5 sore…’”.
+- Jika masih belum terbaca, Qleer mengingatkan sekali lagi pada jam senggang berikutnya, lalu berhenti.
+- Beberapa capture digabung menjadi satu notifikasi.
+- Notifikasi ini batal jika AI berhasil, pengguna mengisi manual, atau capture dibuang.
+
+Capture yang hanya berisi tautan mengikuti aturan notifikasi yang sama.
+
+### Batas jumlah pengingat
+
+Qleer memasang paling banyak 60 pengingat sekaligus karena iOS membatasi jumlahnya. Pengingat yang ditunda didahulukan, lalu pengingat terakhir setiap item, lalu pengingat lain yang terdekat. Sisanya tetap tersimpan dan dipasang saat ada tempat.
 
 ## 8. Status tugas
 
@@ -198,9 +226,10 @@ Untuk acara, waktu mulai diperlakukan seperti tenggat. Jika acara juga punya bat
 + Menunggu review → Aktif: Simpan
 + Aktif → Selesai: Tandai selesai
 + Selesai → Aktif: Dibatalkan
-+ Diproses → Gagal dibaca: AI gagal
++ Diproses → Gagal dibaca: AI gagal, offline, atau hanya berisi tautan
 + Gagal dibaca → Diproses: Coba lagi
 + Gagal dibaca → Menunggu review: Isi manual
++ Gagal dibaca → Dihapus: Buang
 + Menunggu review → Dihapus: Buang
 + Aktif → Dihapus: Hapus
 
@@ -229,8 +258,8 @@ Jam senggang disimpan sebagai pengaturan aplikasi, jadi tidak perlu entitas send
 
 | Layar | Isi utama |
 | --- | --- |
-| Pop up konfirmasi | Ringkasan judul dan waktu, kutipan asal, saran pengingat yang bisa diketuk untuk diubah, tombol Simpan, Ubah, Buang. Jika ada beberapa tugas, satu pop up dengan tombol “Simpan semua”. Jika ambigu, pertanyaan dengan pilihan jawaban |
-| Daftar tugas | Kolom cari, item menurut waktu terdekat, penanda “Menunggu review”, kelompok “Tanpa tenggat” |
+| Pop up konfirmasi | Ringkasan judul dan waktu, kutipan asal, saran pengingat yang bisa diketuk untuk diubah, tombol Simpan, Ubah, Buang. Semua dikelola di pop up tanpa membuka Qleer, termasuk mengetik judul. Jika ada beberapa tugas, satu pop up menampilkan daftarnya dengan tombol “Simpan semua”, dan setiap item bisa diketuk untuk disimpan, diubah, atau dibuang sendiri. Paling banyak 4 item tampil sekaligus, dan Simpan semua hanya menyimpan item yang terlihat dan tidak ambigu. Jika ambigu, pertanyaan dengan pilihan jawaban. Jika offline atau AI gagal, teks yang terbaca dengan tombol Coba lagi, Isi manual, dan Buang. Jika hanya berisi tautan: “Qleer belum bisa membaca isi tautan. Screenshot postingannya, atau isi manual.”, dengan tombol Isi manual dan Buang |
+| Daftar tugas | Kolom cari, item menurut waktu terdekat, penanda “Menunggu review”, kelompok “Tanpa tenggat”. Capture yang belum terbaca tampil paling atas, dengan penanda “Diproses” atau “Gagal dibaca”. Yang gagal punya tombol Coba lagi, Isi manual, dan Buang. Coba lagi tidak tampil jika hanya berisi tautan |
 | Detail tugas | Semua kolom, sumber asli, jadwal pengingat, Selesai, Hapus |
 | Perkenalan | Cara mengaktifkan penangkapan, pilihan jam senggang, izin notifikasi, persetujuan privasi |
 | Pengaturan | Jam senggang, status izin, penjelasan data yang dikirim, hapus semua gambar, hapus semua data |
@@ -272,6 +301,8 @@ Dua teknologi ini belum dipakai di versi pertama:
 - Suara, widget, Android, dan sinkronisasi iCloud
 - Project, subtugas, prioritas, dan kolaborasi
 - Membaca notifikasi atau semua screenshot secara otomatis
+- Mengambil isi tautan secara otomatis
+- Mengenali tanggal tanpa AI
 - Arsip, karena Selesai dan Hapus sudah cukup
 - Akun dan pembayaran
 
@@ -283,6 +314,10 @@ Jenis information dan reference dari repo juga tidak dipakai.
 2. Lembar Share dan pop up dari Swift bisa berjalan di proyek Expo.
 3. Vision cukup akurat untuk teks bahasa Indonesia.
 4. Ringkasan bisa tampil dalam 3 detik, dan 90 dari 100 kalimat uji terbaca benar.
+5. Judul bisa diketik dari pop up double tap tanpa membuka Qleer. Jika gagal, mengubah judul membuka Detail tugas.
+6. Notifikasi “Belum terbaca” tetap muncul setelah aplikasi ditutup paksa.
+7. iOS menerima 60 pengingat terjadwal, termasuk yang dipasang dari lembar Share.
+8. Instagram hanya mengirim tautan ke lembar Share, bukan caption atau gambarnya.
 
 ## 15. Referensi
 
@@ -291,6 +326,6 @@ Jenis information dan reference dari repo juga tidak dipakai.
 | [Template PRD Lenny Rachitsky](https://www.atlassian.com/software/confluence/templates/lennys-product-requirements) | Masalah, pengguna, dan bentuk solusi di bagian awal |
 | [Panduan PRD Atlassian](https://www.atlassian.com/agile/product-management/requirements) | User story, di luar cakupan, dan pertanyaan terbuka |
 | [Panduan PRD AltexSoft](https://altexsoft.com/blog/product-requirements-document) | Kriteria penerimaan, dan pemisahan PRD dari dokumen teknis |
-| [PRD Prototype-1 di repo Qleer](https://github.com/arbilaksmana/Qleer/blob/main/docs/prd/prototype-1.md) | Penomoran kebutuhan, aturan status, dan batas AI |
+| [PRD Prototype-1 di repo Qleer](https://github.com/arbilaksmana/Qleer/blob/8824286a9a73cd21952b0b44bf3e990a21fe86e8/docs/prd/prototype-1.md) | Penomoran kebutuhan, aturan status, dan batas AI |
 
 Template itu tidak mewajibkan use case diagram dan ERD. Keduanya ditambahkan agar kebutuhan Qleer lebih mudah diterjemahkan ke rancangan teknis.

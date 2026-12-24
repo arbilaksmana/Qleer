@@ -1,6 +1,6 @@
 # DESIGN.md
 
-Terjemahan `PRD Qleer.md` (versi 6) menjadi panduan membangun. Dokumen ini tidak menambah kebutuhan baru. Jika bertentangan dengan PRD, PRD yang berlaku.
+Terjemahan `PRD Qleer.md` (versi 7, draf) menjadi panduan membangun. Dokumen ini tidak menambah kebutuhan baru. Jika bertentangan dengan PRD, PRD yang berlaku.
 
 Penanda yang dipakai:
 
@@ -24,7 +24,7 @@ Urutan ini tidak boleh ditukar (PRD bagian 5).
 3. Baca teks dari gambar dengan Vision.
 4. Samarkan OTP, nomor telepon, email, dan nomor rekening.
 5. Kirim teks yang sudah disamarkan ke AI.
-6. Jika gagal: capture tetap tersimpan, dengan pilihan Coba lagi atau Isi manual.
+6. Jika gagal: capture tetap tersimpan, dengan pilihan Coba lagi atau Isi manual. Pop up tetap tampil, sesuai TB-01 di bagian 7.
 7. Jika berhasil: **jadwalkan pengingat lebih dulu.**
 8. Jika ambigu: tanyakan dengan pilihan jawaban.
 9. Tampilkan ringkasan dengan tombol Simpan, Ubah, dan Buang.
@@ -63,6 +63,45 @@ Tempat tampilnya bergantung pada cara menangkap (PRD bagian 11):
 - **Share:** ringkasan dan tombol tampil di lembar Share.
 - **Double tap:** snippet interaktif App Intents, tinggi maksimal 400 pt.
 
+#### Capture yang hanya berisi tautan (TB-02, belum boleh dibangun)
+
+Disetujui Agung pada 24 Desember 2026. **Jangan dibangun sebelum Abenk setuju dan kebutuhan ini masuk PRD.**
+
+Qleer menyimpan tautan, tetapi tidak membuka atau mengambil isinya. Ini berlaku untuk semua tautan, termasuk Instagram dan LMS. Jangan memakai oEmbed atau scraping: Meta melarang isi dari oEmbed diekstrak atau disimpan, dan Instagram melarang pengambilan data otomatis tanpa izin.
+
+1. Jika ada teks yang berguna selain tautan, proses seperti biasa. Jika ragu, anggap ada teks **[Tafsir]**.
+2. Jika hanya ada tautan dan nama akun, simpan tautannya di LAMPIRAN, jangan panggil AI, dan beri status Gagal dibaca.
+3. Tampilkan: “Qleer belum bisa membaca isi tautan. Screenshot postingannya, atau isi manual.”
+4. Tombolnya Isi manual dan Buang. Coba lagi tidak ditampilkan, karena hasilnya akan sama.
+5. Jika diabaikan, notifikasi cadangan TB-01 berlaku. Isinya menyebut sumbernya, misalnya “Belum terbaca: tautan Instagram” **[Tafsir]**.
+
+Batas yang diterima: screenshot menjadi capture baru, jadi capture tautannya dibuang sendiri oleh pengguna. Isi yang dikirim Instagram ke lembar Share Qleer harus diuji di iPhone, karena bukti yang ada hanya satu uji ke Notes.
+
+#### Beberapa tugas dalam satu pop up (TB-08, belum boleh dibangun)
+
+Disetujui Agung pada 24 Desember 2026. **Jangan dibangun sebelum Abenk setuju dan aturan ini masuk PRD.**
+
+1. Tampilkan daftar judul dan waktu, dengan tombol Simpan semua.
+2. Ketuk satu item untuk membuka ringkasannya, dengan tombol Simpan, Ubah, dan Buang.
+3. Setelah dipilih, kembali ke item yang tersisa. Jika tinggal satu, tampilkan sebagai pop up satu tugas.
+4. Item yang diabaikan menjadi Menunggu review.
+
+| Keadaan | Aturan |
+| --- | --- |
+| Ada item yang ambigu | Simpan semua tidak menyimpannya. Pertanyaannya tampil setelah itu. Jika diabaikan, tetap Menunggu review |
+| Lebih dari 4 item | Tampilkan 4 dulu, dengan teks “4 dari 7 tugas”. Simpan semua hanya menyimpan yang terlihat, lalu sisanya muncul |
+
+Tidak ada tombol “Buang semua”. Angka 4 adalah perkiraan awal dari batas tinggi 400 pt. Uji di iPhone dengan ukuran teks yang diperbesar.
+
+Tombol Ubah, untuk satu maupun beberapa tugas:
+
+| Cara menangkap | Yang terjadi |
+| --- | --- |
+| Share | Mengubah langsung di lembar Share |
+| Double tap | Mengubah di pop up, tanpa membuka Qleer. Tanggal, jam, jenis, dan waktu pengingat memakai tombol pilihan. Judul diketik di kotak ketik iOS |
+
+Untuk mengetik judul, tombolnya menjalankan App Intent yang meminta nilai. Kolom ketik tidak dipasang langsung di snippet. Uji ini lebih awal di iPhone. **Hanya jika ujinya gagal**, mengubah judul membuka Detail tugas di Qleer.
+
 ### 3.2 Daftar tugas
 
 FR-08, FR-15
@@ -73,7 +112,7 @@ FR-08, FR-15
 - Penanda “Menunggu review” pada item yang belum dikonfirmasi.
 - Tidak ada skor, prioritas, atau saran tugas mana yang dikerjakan dulu.
 
-Capture dengan status Gagal dibaca harus bisa ditemukan pengguna, supaya Coba lagi dan Isi manual bisa dipakai. PRD belum menyebut tempatnya (TB-01).
+Usulan TB-01, belum boleh dibangun: capture yang belum terbaca tampil paling atas, dengan penanda “Diproses” atau “Gagal dibaca”. Yang gagal punya tombol Coba lagi, Isi manual, dan Buang. Untuk capture yang hanya berisi tautan, Coba lagi tidak ditampilkan (TB-02).
 
 ### 3.3 Detail tugas
 
@@ -128,9 +167,10 @@ Teks lain yang dibutuhkan harus singkat, berbahasa Indonesia, dan tidak menyuruh
 | Dari | Ke | Pemicu |
 | --- | --- | --- |
 | Diproses | Menunggu review | AI berhasil |
-| Diproses | Gagal dibaca | AI gagal |
+| Diproses | Gagal dibaca | AI gagal, offline, atau hanya berisi tautan |
 | Gagal dibaca | Diproses | Coba lagi |
 | Gagal dibaca | Menunggu review | Isi manual |
+| Gagal dibaca | Dihapus | Buang |
 | Menunggu review | Aktif | Simpan |
 | Menunggu review | Dihapus | Buang |
 | Aktif | Selesai | Tandai selesai |
@@ -138,6 +178,11 @@ Teks lain yang dibutuhkan harus singkat, berbahasa Indonesia, dan tidak menyuruh
 | Aktif | Dihapus | Hapus |
 
 Perpindahan yang tidak ada di tabel ini tidak boleh dibuat (TB-06).
+
+Dua bagian tabel ini berasal dari TB-01 dan TB-02, jadi belum boleh dibangun sebelum Abenk setuju:
+
+- **Gagal dibaca → Dihapus: Buang.** Tanpa ini, capture yang gagal tidak bisa dibuang.
+- **Pemicu “offline, atau hanya berisi tautan”** pada Diproses → Gagal dibaca. Di PRD versi 6, pemicunya hanya “AI gagal”.
 
 Keenam status itu tersimpan di dua entitas:
 
@@ -169,7 +214,30 @@ Pakai empat entitas ini. Jangan menambah entitas atau kolom tanpa persetujuan.
 **Jenis item:**
 
 - **Tugas:** hal yang perlu dikerjakan. Informasi tanpa tanggal juga disimpan sebagai tugas tanpa tenggat.
-- **Acara:** hal yang punya waktu mulai. Batas pendaftarannya disimpan di `tenggat`, dan waktu acaranya di `waktu_mulai` **[Tafsir]**.
+- **Acara:** hal yang punya waktu mulai. Tugas memakai `tenggat`, dan acara memakai `waktu_mulai` **[Tafsir]**.
+
+### Acara dengan batas daftar (TB-03, belum boleh dibangun)
+
+Disetujui Agung pada 24 Desember 2026. **Jangan dibangun sebelum Abenk setuju dan aturan ini masuk PRD.**
+
+Batas daftar dan acaranya disimpan sebagai dua TUGAS dari CAPTURE yang sama, tanpa kolom baru. Setiap item hanya punya satu waktu, jadi satu `punya_jam` dan satu `waktu_perkiraan` sudah cukup. Menekan Selesai setelah mendaftar juga tidak membatalkan pengingat acaranya.
+
+| Batas daftar | Hasil |
+| --- | --- |
+| Belum lewat | Tugas “Daftar: [nama acara]” dan acaranya, dalam satu pop up dengan “Simpan semua” |
+| Sudah lewat | Acara saja. Batasnya masuk ke catatan, dan pop up memperingatkan bahwa pendaftaran sudah ditutup |
+| Tidak disebut | Acara saja |
+
+- Sudah lewat atau belum diperiksa oleh kode, bukan oleh AI **[Tafsir]**.
+- Jam selesai masuk ke catatan, karena ERD tidak punya kolomnya.
+
+Contoh dari poster nyata: kunjungan perusahaan 30 September 2026, 10.00–12.00 WIB, batas pendaftaran 20 September 2026 tanpa jam. Jam senggang malam.
+
+| Ditangkap | Item | Pengingat |
+| --- | --- | --- |
+| 10 Sep 10.00 | Tugas: daftar, 20 Sep, jam belum diketahui | 17 Sep 19.00, 19 Sep 19.00, 20 Sep 08.00 |
+| 10 Sep 10.00 | Acara: 30 Sep 10.00 | 27 Sep 19.00, 29 Sep 19.00, 30 Sep 08.00 |
+| 25 Sep 10.00 | Acara saja, dengan peringatan pendaftaran ditutup | 29 Sep 19.00, 30 Sep 08.00 |
 
 ## 7. Pengingat
 
@@ -189,7 +257,7 @@ Aturan lengkap ada di PRD bagian 7. Periksa dengan urutan ini, lalu berhenti pad
 - Pengingat hari H pukul 08.00. Jika tenggatnya sebelum pukul 10.00, pakai 2 jam sebelum tenggat.
 - Waktu yang sudah lewat tidak dijadwalkan.
 - Tenggat tanpa jam baru dianggap lewat setelah harinya berakhir.
-- Untuk acara, waktu mulai diperlakukan seperti tenggat. Jika ada batas pendaftaran, keduanya diingatkan.
+- Untuk acara, waktu mulai diperlakukan seperti tenggat. Jika ada batas pendaftaran, keduanya diingatkan (cara menyimpannya di bagian 6, TB-03).
 - Jika ambigu dan belum dijawab, pakai kemungkinan yang paling awal.
 
 ### Kasus uji
@@ -208,6 +276,75 @@ Kasus 1–3 berasal dari PRD. Kasus 4–8 diturunkan dari aturannya.
 | 8 | Rabu, 30 Sep 2026 | Poster acara Sabtu, 3 Okt, 09.30 s/d selesai | Malam | 2 Okt 19.00, 3 Okt 07.30 |
 
 Kasus 8 berasal dari poster nyata. Jam selesainya tidak disebut, jadi tidak boleh dikarang.
+
+### Notifikasi cadangan (TB-01, belum boleh dibangun)
+
+Disetujui Agung pada 24 Desember 2026. **Jangan dibangun sebelum Abenk setuju dan kebutuhan ini masuk PRD.**
+
+Tujuannya: capture yang dibuat offline atau gagal dibaca tetap diingatkan, walau Qleer tidak dibuka lagi.
+
+**Pop up tetap tampil saat offline atau AI gagal.** OCR berjalan di iPhone, jadi teksnya tetap terbaca. Isi yang pasti saja, dan kosongkan yang butuh AI.
+
+| Bagian pop up | Saat offline atau AI gagal |
+| --- | --- |
+| Teks asli | Dari pesan atau hasil OCR |
+| Judul | Sementara, diambil dari kalimat pertama. Bisa diubah |
+| Tanggal dan jam | Kosong, dengan tombol untuk mengisinya. **Jangan menebak** |
+| Tombol | Coba lagi, Isi manual, Buang |
+
+- Jika tanggal diisi manual, pakai aturan pengingat biasa. AI tidak boleh menimpa isian pengguna saat internet kembali.
+- Jika pop up diabaikan, notifikasi cadangan di bawah ini berlaku.
+- Jangan mengenali tanggal dengan aturan sendiri tanpa AI. Itu di luar versi pertama.
+
+**Aturan notifikasi cadangan:**
+
+1. Saat menangkap, simpan isi mentah, lalu jadwalkan notifikasi cadangan 15 menit kemudian.
+2. Jika AI berhasil atau pengguna mengisi manual, batalkan cadangan dan pakai aturan pengingat biasa. Jika capture dibuang, batalkan cadangannya.
+3. Jika offline, kirim ulang saat internet kembali, selama iOS mengizinkan. Jangan mengandalkan ini saja, karena iOS menghentikannya jika aplikasi ditutup paksa.
+4. Jika masih belum terbaca setelah notifikasi pertama, ingatkan sekali lagi pada jam senggang berikutnya, lalu berhenti.
+
+| Bagian | Aturan |
+| --- | --- |
+| Isi, satu capture | “Belum terbaca: ‘Kumpulkan nanti jam 5 sore…’”, memakai teks yang sudah disamarkan |
+| Isi, beberapa capture | Satu notifikasi gabungan, misalnya “3 capture belum dibaca” |
+| Capture baru saat cadangan sudah terjadwal | Ikut dihitung, tanpa menunda jadwal yang ada **[Tafsir]** |
+| Saat diketuk | Membuka Daftar tugas |
+| Penyimpanan | Tidak masuk PENGINGAT, karena belum ada tugasnya. Tidak perlu kolom baru **[Tafsir]** |
+
+| Ditangkap | Keadaan | Jam senggang | Notifikasi cadangan |
+| --- | --- | --- | --- |
+| Senin 10.00 | Offline sampai besok | Malam | Senin 10.15, Senin 19.00 |
+| Senin 18.50 | Offline sampai lusa | Malam | Senin 19.05, Selasa 19.00 |
+| Senin 10.00 | AI berhasil pukul 10.05 | Bebas | Tidak ada |
+| Senin 10.00 | Offline, tanggal diisi manual di pop up | Bebas | Tidak ada |
+
+Batas yang diterima: tenggat kurang dari 15 menit lagi masih bisa terlewat saat offline. Angka 15 menit adalah perkiraan awal. Munculnya notifikasi setelah aplikasi ditutup paksa harus diuji di iPhone.
+
+### Batas notifikasi iOS (TB-04, belum boleh dibangun)
+
+Disetujui Agung pada 24 Desember 2026. **Jangan dibangun sebelum Abenk setuju dan aturan ini masuk PRD.**
+
+iOS diperkirakan membatasi 64 notifikasi terjadwal per aplikasi. Laporan tentang notifikasi mana yang dibuang saat melewati batas saling bertentangan, jadi Qleer tidak boleh melewatinya.
+
+Pasang paling banyak 60 pengingat, dengan urutan ini:
+
+1. Pengingat dengan jenis tunda.
+2. Pengingat terakhir setiap item, mulai dari yang terdekat.
+3. Pengingat lainnya, mulai dari yang terdekat.
+
+- Empat tempat sisanya untuk notifikasi cadangan TB-01 dan ruang aman.
+- Semua pengingat tetap tersimpan di PENGINGAT. Status `terjadwal` mencakup yang masih menunggu tempat **[Tafsir]**.
+- Hitung ulang setiap kali pengguna menangkap sesuatu, menekan Selesai atau Tunda, mengubah atau menghapus item, atau membuka Qleer.
+- Hitung dari PENGINGAT, bukan dari daftar notifikasi iOS **[Tafsir]**.
+- Jangan mengandalkan penyegaran latar belakang, karena waktunya tidak dijamin.
+
+| Keadaan, tanpa pengingat tunda | Yang dipasang |
+| --- | --- |
+| 10 item, masing-masing 3 pengingat | Semua 30 |
+| 30 item, masing-masing 3 pengingat | 30 pengingat terakhir, ditambah 30 lainnya yang terdekat |
+| 70 item, masing-masing 1 pengingat | 60 yang terdekat, 10 menunggu tempat |
+
+Batas yang diterima: jika lebih dari 60 item bertanggal aktif, item terjauh belum punya pengingat sampai ada tempat dan daftarnya dihitung ulang. Uji di iPhone: berapa batasnya, dan apakah lembar Share dan Qleer berbagi batas yang sama.
 
 ## 8. AI
 
@@ -257,16 +394,18 @@ Aturan sementara ini sejalan dengan PRD bagian 11, yang mendahulukan fitur bawaa
 
 Jika pekerjaan menyentuh salah satu hal ini, **berhenti dan tanyakan**. Setelah diputuskan, pindahkan jawabannya ke bagian terkait dan hapus barisnya.
 
+TB-01, TB-02, TB-03, TB-04, dan TB-08 sudah ditulis di draf PRD versi 7. Setelah Abenk setuju, hapus kelima barisnya dan tanda “belum boleh dibangun” di bagian terkait.
+
 | ID | Pertanyaan | Kenapa penting | Terkait |
 | --- | --- | --- | --- |
-| TB-01 | Apa yang terjadi pada capture yang dibuat offline atau gagal dibaca, jika Qleer tidak dibuka lagi? Di mana pengguna melihatnya? | Tanggalnya belum diketahui, jadi tidak ada pengingat. Ini melanggar janji utama | FR-01, FR-06 |
-| TB-02 | Bagaimana membaca isi tautan Instagram? | Uji ke Notes pada 30 September 2026 hanya menerima tautan dan nama akun. PRD hanya mengatur teks dan gambar | FR-01, FR-02 |
-| TB-03 | Bagaimana menyimpan acara yang jamnya diketahui, tetapi batas daftarnya tanpa jam? | `punya_jam` dan `waktu_perkiraan` hanya satu, sedangkan waktunya bisa dua | ERD, FR-04 |
-| TB-04 | Apa yang dilakukan jika pengingat melebihi batas iOS? | Batasnya diperkirakan 64 notifikasi terjadwal per aplikasi, dan perlu diuji | FR-06 |
+| TB-01 | Apakah Abenk setuju dengan pop up saat offline dan notifikasi cadangan di bagian 7? | Agung sudah setuju. Tanpa aturan ini, capture offline atau gagal dibaca tidak punya pengingat | FR-01, FR-06, FR-08, FR-18 |
+| TB-02 | Apakah Abenk setuju dengan aturan tautan di bagian 3.1 dan tombol Buang untuk capture gagal? | Agung sudah setuju. Uji ke Notes pada 30 September 2026 hanya menerima tautan dan nama akun, sedangkan PRD hanya mengatur teks dan gambar | FR-01, FR-02, FR-05, FR-08, FR-19 |
+| TB-03 | Apakah Abenk setuju batas daftar dan acaranya disimpan sebagai dua item, sesuai bagian 6? | Agung sudah setuju. `punya_jam` dan `waktu_perkiraan` hanya satu per item, sedangkan waktunya bisa dua | FR-04, FR-06, FR-13 |
+| TB-04 | Apakah Abenk setuju dengan aturan 60 pengingat di bagian 7? | Agung sudah setuju. Batas iOS diperkirakan 64 notifikasi terjadwal per aplikasi, dan perlu diuji | FR-06 |
 | TB-05 | Share atau double tap yang dibangun lebih dulu? | Ditentukan lewat uji Pintasan. Hasilnya juga menentukan apakah iOS 26 tetap dibutuhkan | FR-01, FR-05 |
-| TB-06 | Apa yang terjadi jika Selesai ditekan pada tugas Menunggu review? Bisakah item Selesai atau Gagal dibaca dihapus? | Perpindahannya tidak ada di diagram status | FR-11, FR-12 |
+| TB-06 | Apa yang terjadi jika Selesai ditekan pada tugas Menunggu review? Bisakah item Selesai dihapus? | Perpindahannya tidak ada di diagram status. Untuk Gagal dibaca, lihat TB-02 | FR-11, FR-12 |
 | TB-07 | Jika satu gambar dipakai beberapa tugas, apa yang terjadi pada gambarnya saat satu tugas dihapus? | Gambar milik capture, bukan milik tugas | FR-12 |
-| TB-08 | Pada pop up beberapa tugas, bagaimana mengubah atau membuang satu saja? | PRD hanya menyebut “Simpan semua” | FR-13 |
+| TB-08 | Apakah Abenk setuju dengan aturan pop up beberapa tugas dan tombol Ubah di bagian 3.1? | Agung sudah setuju. PRD hanya menyebut “Simpan semua”, dan TB-03 membuat satu poster menjadi dua item | FR-05, FR-13, FR-16, FR-17 |
 | TB-09 | Di mana pilihan jawaban yang ambigu disimpan jika belum dijawab? | ERD tidak punya kolomnya | FR-16 |
 | TB-10 | Apa yang tampil jika izin notifikasi ditolak? | Pengingat tidak akan muncul sama sekali | FR-06 |
 | TB-11 | Penyedia AI mana yang dipakai, dan di mana kuncinya disimpan? | Kunci di dalam aplikasi bisa diambil orang lain | FR-04 |
@@ -276,10 +415,6 @@ Jika pekerjaan menyentuh salah satu hal ini, **berhenti dan tanyakan**. Setelah 
 
 Pencatatan pemakaian atau analitik juga tidak ada di PRD. Jangan menambahkannya kecuali diminta.
 
-### Contoh nyata untuk TB-03
-
-Poster kunjungan perusahaan: acara 30 September 2026, 10.00–12.00 WIB, dengan batas pendaftaran 20 September 2026 tanpa jam. Jika ditangkap pada 30 September, batas daftarnya sudah lewat dan harus memunculkan peringatan.
-
 ## 12. Peta FR
 
 | FR | Bagian di dokumen ini | Terhambat oleh |
@@ -287,17 +422,19 @@ Poster kunjungan perusahaan: acara 30 September 2026, 10.00–12.00 WIB, dengan 
 | FR-01 Menangkap | 2, 9 | TB-01, TB-02, TB-05, TB-13 |
 | FR-02 Membaca gambar | 2, 9 | TB-02 |
 | FR-03 Menyamarkan data | 2, 9 | |
-| FR-04 Mengisi otomatis | 8 | TB-03, TB-11 |
-| FR-05 Pop up | 3.1 | TB-05 |
-| FR-06 Pengingat tanpa membuka aplikasi | 2, 3.6, 7 | TB-01, TB-04, TB-10 |
+| FR-04 Mengisi otomatis | 6, 8 | TB-03, TB-11 |
+| FR-05 Pop up | 3.1 | TB-02, TB-05, TB-08 |
+| FR-06 Pengingat tanpa membuka aplikasi | 2, 3.6, 7 | TB-01, TB-03, TB-04, TB-10 |
 | FR-07 Saran waktu | 7 | |
-| FR-08 Daftar tugas | 3.2 | |
+| FR-08 Daftar tugas | 3.2 | TB-01, TB-02 |
 | FR-09 Sumber asli | 3.3 | |
 | FR-10 Mengubah tugas | 3.3 | |
 | FR-11 Selesai dan Tunda | 3.6 | TB-06 |
 | FR-12 Menghapus | 3.3, 3.5 | TB-06, TB-07 |
-| FR-13 Beberapa tugas | 3.1, 8 | TB-08 |
+| FR-13 Beberapa tugas | 3.1, 6, 8 | TB-03, TB-08 |
 | FR-14 Teks tempel atau ketik | 2 | TB-14 |
 | FR-15 Mencari | 3.2, 9 | |
-| FR-16 Bertanya jika ambigu | 3.1, 8 | TB-09 |
-| FR-17 Mengubah pengingat | 3.1, 3.3 | |
+| FR-16 Bertanya jika ambigu | 3.1, 8 | TB-08, TB-09 |
+| FR-17 Mengubah pengingat | 3.1, 3.3 | TB-08 |
+| FR-18 Offline atau AI gagal | 3.1, 3.2, 7 | TB-01 |
+| FR-19 Hanya berisi tautan | 3.1, 3.2 | TB-02 |

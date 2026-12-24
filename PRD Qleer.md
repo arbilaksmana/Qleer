@@ -1,6 +1,6 @@
 # PRD Qleer
 
-**Status:** versi 7, disetujui Agung dan Abenk pada 24 Desember 2026.
+**Status:** versi 8, disetujui Agung dan Abenk pada 24 Desember 2026.
 
 Dokumen ini hanya membahas produk.
 
@@ -125,13 +125,13 @@ Jika capture hanya berisi tautan, AI tidak dipanggil. Pop up meminta screenshot 
 | FR-05 | Menampilkan pop up App Intent berisi ringkasan dan tombol Simpan, Ubah, Buang | Tugas tidak menjadi aktif tanpa pengguna menekan Simpan | US-03 |
 | FR-06 | Menjadwalkan pengingat tanpa membuka aplikasi | Pengingat muncul walau Qleer tidak dibuka sejak menangkap | US-04 |
 | FR-07 | Menyarankan waktu pengingat dari jarak tenggat dan jam senggang pengguna | Mengikuti aturan di bagian 7 | US-05 |
-| FR-08 | Menampilkan daftar tugas, dengan “Menunggu review” ditandai | Item bertanggal urut dari yang terdekat. Item tanpa tanggal tampil di kelompok “Tanpa tenggat” | US-03 |
+| FR-08 | Menampilkan daftar tugas, dengan “Menunggu review” ditandai | Item bertanggal urut dari yang terdekat. Item tanpa tanggal tampil di kelompok “Tanpa tenggat”. Item yang selesai tampil di kelompok “Selesai” | US-03 |
 | FR-09 | Menampilkan sumber asli di detail tugas | Pesan atau gambar asli bisa dibuka | US-06 |
 | FR-10 | Mengubah judul, jenis, dan waktu | Pengingat ikut dijadwalkan ulang | US-07 |
 | FR-11 | Menyediakan Selesai dan Tunda pada pengingat | Selesai membatalkan pengingat lain. Tunda menawarkan 1 jam atau besok pukul 08.00 | US-08 |
 | FR-12 | Menghapus satu tugas, gambarnya, semua gambar, atau semua data | Gambar tersimpan sampai dihapus pengguna. Menghapus tugas ikut membatalkan pengingatnya | US-09 |
 | FR-13 | Memisahkan beberapa tugas dalam satu pesan | “Bab 2 Jumat, presentasi Senin” menghasilkan dua tugas. Setiap item bisa disimpan, diubah, atau dibuang sendiri di pop up | US-10 |
-| FR-14 | Menerima teks yang ditempel atau diketik | Diproses sama seperti capture lain | US-11 |
+| FR-14 | Menerima teks yang ditempel atau diketik | Dibuka dari tombol “+” di Daftar tugas, lalu diproses sama seperti capture lain | US-11 |
 | FR-15 | Mencari kata di judul, catatan, dan teks dari gambar | Item ditemukan walau katanya hanya ada di dalam gambar | US-12 |
 | FR-16 | Meminta konfirmasi ulang jika isi atau waktunya ambigu | Pop up bertanya dengan pilihan jawaban, misalnya “Jumat ini atau Jumat depan?” | US-03 |
 | FR-17 | Mengubah waktu pengingat di pop up dan di detail tugas | Pengguna bisa langsung Simpan tanpa mengubah apa pun | US-13 |
@@ -224,6 +224,7 @@ Qleer memasang paling banyak 60 pengingat sekaligus karena iOS membatasi jumlahn
 + Dihapus
 + Diproses → Menunggu review: AI berhasil
 + Menunggu review → Aktif: Simpan
++ Menunggu review → Selesai: Tandai selesai
 + Aktif → Selesai: Tandai selesai
 + Selesai → Aktif: Dibatalkan
 + Diproses → Gagal dibaca: AI gagal, offline, atau hanya berisi tautan
@@ -232,6 +233,7 @@ Qleer memasang paling banyak 60 pengingat sekaligus karena iOS membatasi jumlahn
 + Gagal dibaca → Dihapus: Buang
 + Menunggu review → Dihapus: Buang
 + Aktif → Dihapus: Hapus
++ Selesai → Dihapus: Hapus
 
 Pengingat tetap berjalan pada status Menunggu review, dengan label “belum dikonfirmasi”.
 
@@ -259,7 +261,7 @@ Jam senggang disimpan sebagai pengaturan aplikasi, jadi tidak perlu entitas send
 | Layar | Isi utama |
 | --- | --- |
 | Pop up konfirmasi | Ringkasan judul dan waktu, kutipan asal, saran pengingat yang bisa diketuk untuk diubah, tombol Simpan, Ubah, Buang. Semua dikelola di pop up tanpa membuka Qleer, termasuk mengetik judul. Jika ada beberapa tugas, satu pop up menampilkan daftarnya dengan tombol “Simpan semua”, dan setiap item bisa diketuk untuk disimpan, diubah, atau dibuang sendiri. Paling banyak 4 item tampil sekaligus, dan Simpan semua hanya menyimpan item yang terlihat dan tidak ambigu. Jika ambigu, pertanyaan dengan pilihan jawaban. Jika offline atau AI gagal, teks yang terbaca dengan tombol Coba lagi, Isi manual, dan Buang. Jika hanya berisi tautan: “Qleer belum bisa membaca isi tautan. Screenshot postingannya, atau isi manual.”, dengan tombol Isi manual dan Buang |
-| Daftar tugas | Kolom cari, item menurut waktu terdekat, penanda “Menunggu review”, kelompok “Tanpa tenggat”. Capture yang belum terbaca tampil paling atas, dengan penanda “Diproses” atau “Gagal dibaca”. Yang gagal punya tombol Coba lagi, Isi manual, dan Buang. Coba lagi tidak tampil jika hanya berisi tautan |
+| Daftar tugas | Kolom cari, item menurut waktu terdekat, penanda “Menunggu review”, kelompok “Tanpa tenggat”. Capture yang belum terbaca tampil paling atas, dengan penanda “Diproses” atau “Gagal dibaca”. Yang gagal punya tombol Coba lagi, Isi manual, dan Buang. Coba lagi tidak tampil jika hanya berisi tautan. Tombol “+” untuk menempel atau mengetik teks, dan hasilnya tampil di pop up yang sama. Kelompok “Selesai” di bagian bawah bisa dibuka, dan tugasnya bisa dibatalkan atau dihapus. Jika izin notifikasi ditolak, peringatan di bagian atas dengan tombol ke Pengaturan iPhone |
 | Detail tugas | Semua kolom, sumber asli, jadwal pengingat, Selesai, Hapus |
 | Perkenalan | Cara mengaktifkan penangkapan, pilihan jam senggang, izin notifikasi, persetujuan privasi |
 | Pengaturan | Jam senggang, status izin, penjelasan data yang dikirim, hapus semua gambar, hapus semua data |

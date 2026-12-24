@@ -1,6 +1,6 @@
 # DESIGN.md
 
-Terjemahan `PRD Qleer.md` (versi 7) menjadi panduan membangun. Dokumen ini tidak menambah kebutuhan baru. Jika bertentangan dengan PRD, PRD yang berlaku.
+Terjemahan `PRD Qleer.md` (versi 8) menjadi panduan membangun. Dokumen ini tidak menambah kebutuhan baru. Jika bertentangan dengan PRD, PRD yang berlaku.
 
 Penanda yang dipakai:
 
@@ -110,6 +110,11 @@ FR-08, FR-15
 
 Capture yang belum terbaca tampil paling atas, dengan penanda “Diproses” atau “Gagal dibaca”. Yang gagal punya tombol Coba lagi, Isi manual, dan Buang. Untuk capture yang hanya berisi tautan, Coba lagi tidak ditampilkan (FR-19).
 
+- **Tombol “+”** membuka tempat menempel atau mengetik teks. Hasilnya diproses seperti capture lain dan tampil di pop up yang sama (FR-14).
+- **Izin notifikasi ditolak:** tampilkan peringatan di bagian atas, dengan tombol ke Pengaturan iPhone (FR-06).
+- **Kelompok “Selesai”** ada di bagian bawah dan tertutup sampai diketuk **[Tafsir]**. Tugas di dalamnya bisa dibatalkan atau dihapus (FR-08).
+- **Selesai pada tugas Menunggu review** langsung menjadikannya Selesai. Jika dibatalkan, tugas menjadi Aktif, karena menekan Selesai dianggap sudah mengonfirmasi tugasnya **[Tafsir]** (FR-11).
+
 ### 3.3 Detail tugas
 
 FR-09, FR-10, FR-12, FR-17
@@ -168,12 +173,14 @@ Teks lain yang dibutuhkan harus singkat, berbahasa Indonesia, dan tidak menyuruh
 | Gagal dibaca | Menunggu review | Isi manual |
 | Gagal dibaca | Dihapus | Buang |
 | Menunggu review | Aktif | Simpan |
+| Menunggu review | Selesai | Tandai selesai |
 | Menunggu review | Dihapus | Buang |
 | Aktif | Selesai | Tandai selesai |
 | Selesai | Aktif | Dibatalkan |
 | Aktif | Dihapus | Hapus |
+| Selesai | Dihapus | Hapus |
 
-Perpindahan yang tidak ada di tabel ini tidak boleh dibuat (TB-06).
+Perpindahan yang tidak ada di tabel ini tidak boleh dibuat.
 
 Keenam status itu tersimpan di dua entitas:
 
@@ -368,7 +375,7 @@ Penyamaran tidak boleh merusak tanggal dan jam. Angka seperti “17.00” atau �
 
 ## 10. Tampilan visual
 
-PRD tidak menentukan warna merek, logo, font, atau ikon (TB-12). Sampai diputuskan:
+PRD tidak menentukan warna merek, logo, font, atau ikon (TB-12). Desain langsung ke UI/UX tanpa wireframe terpisah, jadi arah visual diputuskan paling awal. Sampai diputuskan:
 
 - pakai komponen, warna, dan font bawaan iOS;
 - jangan membuat palet, logo, ilustrasi, atau animasi sendiri.
@@ -382,14 +389,11 @@ Jika pekerjaan menyentuh salah satu hal ini, **berhenti dan tanyakan**. Setelah 
 | ID | Pertanyaan | Kenapa penting | Terkait |
 | --- | --- | --- | --- |
 | TB-05 | Share atau double tap yang dibangun lebih dulu? | Ditentukan lewat uji Pintasan. Hasilnya juga menentukan apakah iOS 26 tetap dibutuhkan | FR-01, FR-05 |
-| TB-06 | Apa yang terjadi jika Selesai ditekan pada tugas Menunggu review? Bisakah item Selesai dihapus? | Perpindahannya tidak ada di diagram status | FR-11, FR-12 |
 | TB-07 | Jika satu gambar dipakai beberapa tugas, apa yang terjadi pada gambarnya saat satu tugas dihapus? | Gambar milik capture, bukan milik tugas | FR-12 |
 | TB-09 | Di mana pilihan jawaban yang ambigu disimpan jika belum dijawab? | ERD tidak punya kolomnya | FR-16 |
-| TB-10 | Apa yang tampil jika izin notifikasi ditolak? | Pengingat tidak akan muncul sama sekali | FR-06 |
 | TB-11 | Penyedia AI mana yang dipakai, dan di mana kuncinya disimpan? | Kunci di dalam aplikasi bisa diambil orang lain | FR-04 |
-| TB-12 | Warna, logo, dan ikon Qleer | Tidak ada di PRD | Semua layar |
+| TB-12 | Warna, logo, dan ikon Qleer | Tidak ada di PRD. Diputuskan di awal desain UI/UX | Semua layar |
 | TB-13 | Penyimpanan lokal apa yang dipakai, dan di folder mana kode dibuat? | Memengaruhi struktur proyek. Penyimpanan harus bisa dibaca Share dan aplikasi lewat App Group | FR-01 |
-| TB-14 | Di layar mana pengguna menempel atau mengetik teks? | Tidak ada tempatnya di lima layar PRD | FR-14 |
 
 Pencatatan pemakaian atau analitik juga tidak ada di PRD. Jangan menambahkannya kecuali diminta.
 
@@ -402,15 +406,15 @@ Pencatatan pemakaian atau analitik juga tidak ada di PRD. Jangan menambahkannya 
 | FR-03 Menyamarkan data | 2, 9 | |
 | FR-04 Mengisi otomatis | 6, 8 | TB-11 |
 | FR-05 Pop up | 3.1 | TB-05 |
-| FR-06 Pengingat tanpa membuka aplikasi | 2, 3.6, 7 | TB-10 |
+| FR-06 Pengingat tanpa membuka aplikasi | 2, 3.2, 3.6, 7 | |
 | FR-07 Saran waktu | 7 | |
 | FR-08 Daftar tugas | 3.2 | |
 | FR-09 Sumber asli | 3.3 | |
 | FR-10 Mengubah tugas | 3.3 | |
-| FR-11 Selesai dan Tunda | 3.6 | TB-06 |
-| FR-12 Menghapus | 3.3, 3.5 | TB-06, TB-07 |
+| FR-11 Selesai dan Tunda | 3.2, 3.6 | |
+| FR-12 Menghapus | 3.3, 3.5 | TB-07 |
 | FR-13 Beberapa tugas | 3.1, 6, 8 | |
-| FR-14 Teks tempel atau ketik | 2 | TB-14 |
+| FR-14 Teks tempel atau ketik | 2, 3.2 | |
 | FR-15 Mencari | 3.2, 9 | |
 | FR-16 Bertanya jika ambigu | 3.1, 8 | TB-09 |
 | FR-17 Mengubah pengingat | 3.1, 3.3 | |

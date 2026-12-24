@@ -6,12 +6,12 @@
 
 ## Fase
 
-Sebelum membangun. Belum ada kode, dan belum ada uji di iPhone.
+Desain UI/UX, langsung tanpa wireframe terpisah. Belum ada kode, dan belum ada uji di iPhone.
 
 ## Terakhir dikerjakan
 
-- PRD Qleer versi 7 disetujui Agung dan Abenk, dan menjadi sumber kebenaran (MD dan PDF).
-- Yang baru di versi 7: capture saat offline atau AI gagal (FR-18), capture yang hanya berisi tautan (FR-19), acara dengan batas daftar menjadi dua item, batas 60 pengingat, dan mengelola beberapa tugas di pop up. Aturan rincinya ada di `DESIGN.md`.
+- PRD Qleer versi 8 disetujui Agung dan Abenk, dan menjadi sumber kebenaran (MD dan PDF).
+- Yang baru di versi 7 dan 8: capture saat offline atau AI gagal (FR-18), capture yang hanya berisi tautan (FR-19), acara dengan batas daftar menjadi dua item, batas 60 pengingat, mengelola beberapa tugas di pop up, tombol “+”, peringatan izin notifikasi, dan kelompok “Selesai”. Aturan rincinya ada di `DESIGN.md`.
 - Dokumen lama di `docs/` dan folder `app/` yang kosong sudah dihapus. Isinya masih ada di riwayat git, commit `8824286`.
 
 ## Sedang berjalan / terhambat
@@ -20,9 +20,10 @@ Beberapa FR belum bisa dibangun penuh karena keputusannya belum ada. Daftarnya d
 
 ## Langkah berikutnya
 
-1. Jalankan uji Pintasan untuk memilih Share atau double tap (TB-05).
-2. Uji asumsi di PRD bagian 14 pada iPhone sebelum membangun fitur. Yang pertama: pengingat muncul tanpa membuka Qleer, lalu mengetik judul dari pop up double tap.
-3. Putuskan hal lain di `DESIGN.md` bagian 11 sebelum mengerjakan FR yang terkait.
+1. Putuskan arah visual: warna, font, ikon, dan gaya (TB-12).
+2. Desain UI/UX pop up konfirmasi, lalu Daftar tugas, Detail tugas dan notifikasi, Perkenalan, dan Pengaturan.
+3. Bersamaan dengan desain, jalankan uji Pintasan untuk memilih Share atau double tap (TB-05).
+4. Uji asumsi di PRD bagian 14 pada iPhone sebelum membangun fitur. Yang pertama: pengingat muncul tanpa membuka Qleer, lalu mengetik judul dari pop up double tap.
 
 ## Hasil uji asumsi (PRD bagian 14)
 

@@ -1,422 +1,311 @@
-# DESIGN.md
+---
+version: alpha
+name: Qleer
+description: Kertas hitam putih. Tampilan bawaan iOS yang tenang, dengan waktu sebagai bagian yang paling mudah dibaca.
+colors:
+  primary: "#111111"
+  on-primary: "#FFFFFF"
+  light:
+    background: "#F2F2F7"
+    surface: "#FFFFFF"
+    text: "#000000"
+    text-secondary: "#626267"
+    primary-soft: "#E6E6EA"
+    danger: "#C4161C"
+  dark:
+    background: "#000000"
+    surface: "#1C1C1E"
+    text: "#FFFFFF"
+    text-secondary: "#AEAEB2"
+    primary: "#FFFFFF"
+    on-primary: "#000000"
+    primary-soft: "#3A3A3C"
+    danger: "#FF8A84"
+  logo:
+    background: "#111111"
+    paper: "#FFFFFF"
+    fold: "#9A9AA0"
+typography:
+  large-title:
+    fontFamily: SF Pro
+    fontSize: 34px
+    fontWeight: 700
+    lineHeight: 41px
+  title:
+    fontFamily: SF Pro
+    fontSize: 22px
+    fontWeight: 700
+    lineHeight: 28px
+  time:
+    fontFamily: SF Pro
+    fontSize: 20px
+    fontWeight: 700
+    lineHeight: 25px
+  headline:
+    fontFamily: SF Pro
+    fontSize: 17px
+    fontWeight: 600
+    lineHeight: 22px
+  body:
+    fontFamily: SF Pro
+    fontSize: 17px
+    fontWeight: 400
+    lineHeight: 22px
+  subheadline:
+    fontFamily: SF Pro
+    fontSize: 15px
+    fontWeight: 400
+    lineHeight: 20px
+  footnote:
+    fontFamily: SF Pro
+    fontSize: 13px
+    fontWeight: 400
+    lineHeight: 18px
+spacing:
+  xs: 4px
+  sm: 8px
+  md: 12px
+  lg: 16px
+  xl: 24px
+  touch-min: 44px
+rounded:
+  tile: 12px
+  card: 16px
+  bubble: 18px
+  full: 9999px
+components:
+  button-primary:
+    backgroundColor: "{colors.primary}"
+    textColor: "{colors.on-primary}"
+    typography: "{typography.headline}"
+    rounded: "{rounded.full}"
+    height: 50px
+  button-secondary:
+    backgroundColor: "{colors.light.primary-soft}"
+    textColor: "{colors.primary}"
+    typography: "{typography.headline}"
+    rounded: "{rounded.full}"
+    height: 50px
+  button-icon-edit:
+    backgroundColor: "{colors.light.primary-soft}"
+    textColor: "{colors.primary}"
+    rounded: "{rounded.full}"
+    width: 50px
+    height: 50px
+  button-icon-discard:
+    backgroundColor: "{colors.light.primary-soft}"
+    textColor: "{colors.light.danger}"
+    rounded: "{rounded.full}"
+    width: 50px
+    height: 50px
+  button-delete:
+    backgroundColor: "{colors.light.surface}"
+    textColor: "{colors.light.danger}"
+    typography: "{typography.body}"
+    height: 44px
+  button-fill-time:
+    backgroundColor: "{colors.light.primary-soft}"
+    textColor: "{colors.primary}"
+    typography: "{typography.subheadline}"
+    rounded: "{rounded.full}"
+  calendar-tile:
+    backgroundColor: "{colors.light.primary-soft}"
+    textColor: "{colors.light.text}"
+    rounded: "{rounded.tile}"
+    width: 56px
+    height: 64px
+  calendar-tile-day:
+    backgroundColor: "{colors.primary}"
+    textColor: "{colors.on-primary}"
+    typography: "{typography.footnote}"
+  source-quote:
+    backgroundColor: "{colors.light.primary-soft}"
+    textColor: "{colors.light.text}"
+    typography: "{typography.subheadline}"
+    rounded: "{rounded.bubble}"
+  task-row:
+    backgroundColor: "{colors.light.surface}"
+    textColor: "{colors.light.text}"
+    typography: "{typography.body}"
+    padding: 16px
+  status-label:
+    backgroundColor: "{colors.light.surface}"
+    textColor: "{colors.light.text-secondary}"
+    typography: "{typography.footnote}"
+---
 
-Terjemahan `PRD Qleer.md` (versi 8) menjadi panduan membangun. Dokumen ini tidak menambah kebutuhan baru. Jika bertentangan dengan PRD, PRD yang berlaku.
+# DESIGN.md: Design system Qleer
 
-Penanda yang dipakai:
+**Status:** final. Disahkan 24 Desember 2026.
 
-- **[Tafsir]**: kesimpulan dari PRD yang tidak tertulis langsung. Boleh dipakai, tetapi sebutkan saat melaporkan pekerjaan.
-- **TB-xx**: belum diputuskan (bagian 11). Berhenti dan tanyakan, jangan ditebak.
+File ini hanya mengatur tampilan. Perilaku, isi layar, dan teks ada di `PRD Qleer.md`, dan PRD yang berlaku jika keduanya bertentangan. Formatnya mengikuti [DESIGN.md dari Google Labs](https://github.com/google-labs-code/design.md), jadi bisa dibaca alat desain dan agent. Di iOS, `1px` di file ini berarti 1 pt.
 
-## 1. Prinsip desain
+## Overview
 
-1. **Tangkap lebih cepat daripada mencatat di Notes.** Tidak ada formulir sebelum isi tersimpan.
-2. **Ingatkan tanpa menunggu Qleer dibuka.**
-3. **Selalu tunjukkan asalnya.** Tugas membawa kutipan dan sumber asli.
-4. **Pengguna yang memutuskan.** Hasil AI adalah usulan sampai pengguna menekan Simpan.
-5. **Jujur saat tidak tahu.** Waktu yang kosong, perkiraan, atau ambigu ditampilkan apa adanya.
+**Kertas hitam putih.** Qleer terasa seperti secarik catatan: tenang, tanpa hiasan, dan langsung terbaca. Yang menonjol hanya judul, waktu, dan tombol Simpan. Selebihnya memakai tampilan bawaan iOS.
 
-## 2. Urutan proses yang wajib
+Tiga kata ini dipakai untuk menguji setiap pilihan visual. Ini bukan slogan.
 
-Urutan ini tidak boleh ditukar (PRD bagian 5).
-
-1. Tangkap lewat Share, double tap, atau teks yang ditempel atau diketik.
-2. Simpan isi mentah di iPhone, lalu tampilkan tanda “tertangkap”.
-3. Baca teks dari gambar dengan Vision.
-4. Samarkan OTP, nomor telepon, email, dan nomor rekening.
-5. Kirim teks yang sudah disamarkan ke AI.
-6. Jika gagal: capture tetap tersimpan, dengan pilihan Coba lagi atau Isi manual. Pop up tetap tampil, sesuai bagian 7 (FR-18).
-7. Jika berhasil: **jadwalkan pengingat lebih dulu.**
-8. Jika ambigu: tanyakan dengan pilihan jawaban.
-9. Tampilkan ringkasan dengan tombol Simpan, Ubah, dan Buang.
-
-| Pilihan pengguna | Hasil |
+| Kata | Artinya di layar |
 | --- | --- |
-| Simpan | Aktif, pengingat biasa |
-| Diabaikan | Menunggu review, pengingat berlabel “belum dikonfirmasi” |
-| Buang | Dihapus, pengingat dibatalkan |
+| Tenang | Hanya hitam, putih, dan abu-abu. Merah hanya untuk Buang, Hapus, dan yang sudah lewat |
+| Cepat | Judul, waktu, dan Simpan terbaca tanpa menggulir |
+| Jujur | Waktu yang kosong atau perkiraan terlihat berbeda dari waktu yang pasti |
 
-## 3. Layar
+## Colors
 
-Hanya ada lima layar (PRD bagian 10). Jangan menambah layar lain.
+- **Hitam (`primary`):** tombol utama dan ikon yang bisa diketuk. Di mode gelap menjadi putih.
+- **Abu-abu (`primary-soft`):** latar tombol sekunder, kotak kalender, dan kutipan asal.
+- **Bahaya (`danger`):** Buang, Hapus, dan tenggat yang sudah lewat. Ini satu-satunya warna di aplikasi.
+- **Latar dan teks:** pakai warna semantik iOS, yaitu `systemGroupedBackground`, `secondarySystemGroupedBackground`, `label`, dan `separator`. Nilai hex di atas hanya untuk desain di Figma.
+- **`text-secondary`** sengaja lebih gelap daripada `secondaryLabel` bawaan, supaya kontrasnya cukup untuk teks kecil.
 
-### 3.1 Pop up konfirmasi
+Warna tombol sama dengan warna teks. Karena itu, hal yang bisa diketuk harus dikenali dari **bentuknya**: kapsul, lingkaran, atau panah kecil.
 
-FR-05, FR-07, FR-13, FR-16, FR-17
+Setiap warna harus berfungsi di mode terang dan gelap. Kontras teks minimal 4,5:1. Status tidak boleh dibedakan dengan warna saja.
 
-| Elemen | Aturan |
-| --- | --- |
-| Ringkasan | Judul dan waktu |
-| Kutipan asal | Potongan kalimat dari sumber |
-| Saran pengingat | Bisa diketuk untuk diubah. Pengguna boleh langsung Simpan tanpa mengubahnya |
-| Tombol | Simpan, Ubah, Buang |
+## Typography
+
+Pakai SF Pro lewat gaya teks bawaan iOS, bukan ukuran tetap, supaya Dynamic Type berfungsi.
+
+| Token | Gaya iOS | Dipakai untuk |
+| --- | --- | --- |
+| `large-title` | Large Title | Judul layar |
+| `title` | Title 2 | Judul tugas di pop up dan Detail tugas, angka di kotak kalender |
+| `time` | Title 3, tebal | Jam di pop up dan daftar |
+| `headline` | Headline | Tombol dan judul kelompok |
+| `body` | Body | Judul tugas di daftar, isi kolom |
+| `subheadline` | Subheadline | Tanggal di daftar, kutipan asal, “Isi jam” |
+| `footnote` | Footnote | Penanda status, keterangan, hari dan bulan di kotak kalender |
+
+Jam memakai angka dengan lebar tetap (`monospacedDigit`). Jangan memakai teks di bawah 13 pt pada ukuran bawaan.
+
+## Layout
+
+- Jarak hanya memakai kelipatan 4: 4, 8, 12, 16, dan 24.
+- Tepi layar 16 pt. Jarak antarkelompok 24 pt.
+- Area ketuk minimal 44 × 44 pt.
+- **Snippet double tap maksimal 400 pt.** Isinya harus tetap muat saat teks diperbesar. Jika tidak muat, potong kutipan asal lebih dulu, bukan judul, waktu, atau tombol.
+
+### Susunan pop up
+
+Dari atas ke bawah:
+
+1. Kotak kalender di kiri. Di kanannya judul, lalu jam di bawah judul.
+2. Kutipan asal.
+3. Saran pengingat.
+4. Tombol.
+
+Di lembar Share, tombolnya satu baris: Buang, Ubah, lalu Simpan yang mengisi sisa lebar. Di double tap, Buang dan Ubah ada di dalam isi pop up, sedangkan Simpan disediakan Apple di bawahnya.
+
+### Susunan baris daftar
+
+- Kiri: judul, lalu tanggal di bawahnya.
+- Kanan: jam atau tombol “Isi jam”, **tepat di tengah tinggi baris**, yaitu di antara judul dan tanggal.
+- Tidak ada penanda di bawah tanggal atau di bawah jam. “Menunggu review” adalah judul kelompok.
+
+## Elevation & Depth
+
+- Pakai Liquid Glass hanya dari komponen bawaan iOS, seperti toolbar, lembar, dan tombol mengambang.
+- Isi seperti daftar tugas dan kutipan memakai latar solid, bukan kaca.
+- Jangan menambah bayangan sendiri. Kedalaman dibuat dari perbedaan `background` dan `surface`.
+- Latar snippet disediakan sistem. Jangan menutupnya dengan latar sendiri.
+
+## Shapes
+
+- Tombol teks berbentuk kapsul dan tombol ikon berbentuk lingkaran.
+- Kelompok daftar bersudut 16 pt dan kotak kalender bersudut 12 pt.
+- Kutipan asal berbentuk balon pesan: sudut 18 pt, dengan sudut kiri bawah 4 pt.
+- Jika iOS sudah menentukan sudut sebuah komponen, pakai bawaan iOS.
+
+## Motion
+
+Pakai transisi bawaan iOS saja. Tidak ada gerakan khusus dan tidak ada animasi yang berulang.
+
+## Voice & Content Strategy
+
+Teks antarmuka yang wajib ada di PRD bagian 10.
+
+- Bahasa Indonesia sehari-hari, singkat, tanpa tanda seru.
+- Huruf besar hanya di awal kalimat dan nama.
+- Tombol memakai kata kerja: “Simpan”, bukan “OK”.
+- Jam ditulis dengan titik: 17.00.
+- Pesan gagal menyebut yang terjadi dan langkah berikutnya, tanpa menyalahkan pengguna.
+
+## Components
+
+Pakai komponen bawaan iOS lebih dulu. Kolom terakhir berisi hal yang khusus untuk Qleer.
+
+| Komponen | Dasar iOS | Aturan Qleer |
+| --- | --- | --- |
+| Tombol Simpan, Simpan semua | Tombol utama | `button-primary`. Selalu berupa teks, karena ikon centang mudah dikira “Selesai” |
+| Tombol Ubah di pop up | Tombol ikon | `button-icon-edit`, ikon `pencil` |
+| Tombol Buang di pop up | Tombol ikon destruktif | `button-icon-discard`, ikon `trash` |
+| Tombol Coba lagi, Isi manual | Tombol sekunder | `button-secondary` |
+| Tombol Hapus | Tombol destruktif | `button-delete`, tanpa latar berwarna |
+| Kotak kalender | Buatan sendiri | `calendar-tile`. Hari di pita atas, lalu angka tanggal, lalu bulan. Hari dan bulan disingkat tiga huruf |
+| Tombol “Isi jam” | Tombol kecil | `button-fill-time`. Tampil di tempat jam |
+| Kutipan asal | Teks biasa | `source-quote`. Maksimal 2 baris di pop up |
+| Saran pengingat | Baris yang bisa diketuk | Ikon `bell`, waktu, lalu panah kecil |
+| Baris tugas | List | Judul 1–2 baris. Seluruh baris membuka Detail tugas |
+| Kolom cari | Search field | Bawaan iOS |
+| Tombol “+” | Tombol toolbar | Ikon `plus` |
+| Judul kelompok | Header section | `headline`. Dipakai untuk “Menunggu review” dan “Tanpa tenggat” |
+| Kelompok “Selesai” | Disclosure group | Judul tugas dicoret dan memakai `text-secondary` |
+| Peringatan izin notifikasi | Baris di atas daftar | Ikon `bell.slash`, teks, dan tombol |
+
+Setiap tombol ikon wajib punya label VoiceOver yang sama dengan namanya, misalnya “Ubah” dan “Buang”.
+
+### Tampilan waktu
 
 | Keadaan | Tampilan |
 | --- | --- |
-| Satu tugas | Ringkasan dan tiga tombol |
-| Beberapa tugas | Satu pop up dengan tombol “Simpan semua” |
-| Ambigu | Pertanyaan dengan pilihan jawaban, misalnya “Jumat ini atau Jumat depan?” |
-| Tenggat hari ini tanpa jam | Menanyakan jamnya |
-| Tenggat sudah lewat | Peringatan, tanpa pengingat |
+| Pasti | Teks biasa: “17.00” |
+| Perkiraan | “18.30” dengan garis bawah putus-putus. VoiceOver menyebutnya sebagai perkiraan |
+| Jam kosong | Tombol “Isi jam” |
+| Sudah lewat | Ikon `exclamationmark.triangle` dan warna `danger` |
 
-Tempat tampilnya bergantung pada cara menangkap (PRD bagian 11):
+### Penanda status
 
-- **Share:** ringkasan dan tombol tampil di lembar Share.
-- **Double tap:** snippet interaktif App Intents, tinggi maksimal 400 pt.
+Semua penanda berupa ikon dan teks.
 
-#### Capture yang hanya berisi tautan (FR-19)
-
-Qleer menyimpan tautan, tetapi tidak membuka atau mengambil isinya. Ini berlaku untuk semua tautan, termasuk Instagram dan LMS. Jangan memakai oEmbed atau scraping: Meta melarang isi dari oEmbed diekstrak atau disimpan, dan Instagram melarang pengambilan data otomatis tanpa izin.
-
-1. Jika ada teks yang berguna selain tautan, proses seperti biasa. Jika ragu, anggap ada teks **[Tafsir]**.
-2. Jika hanya ada tautan dan nama akun, simpan tautannya di LAMPIRAN, jangan panggil AI, dan beri status Gagal dibaca.
-3. Tampilkan: “Qleer belum bisa membaca isi tautan. Screenshot postingannya, atau isi manual.”
-4. Tombolnya Isi manual dan Buang. Coba lagi tidak ditampilkan, karena hasilnya akan sama.
-5. Jika diabaikan, notifikasi cadangan di bagian 7 berlaku. Isinya menyebut sumbernya, misalnya “Belum terbaca: tautan Instagram” **[Tafsir]**.
-
-Batas yang diterima: screenshot menjadi capture baru, jadi capture tautannya dibuang sendiri oleh pengguna. Isi yang dikirim Instagram ke lembar Share Qleer harus diuji di iPhone, karena bukti yang ada hanya satu uji ke Notes.
-
-#### Beberapa tugas dalam satu pop up (FR-13)
-
-1. Tampilkan daftar judul dan waktu, dengan tombol Simpan semua.
-2. Ketuk satu item untuk membuka ringkasannya, dengan tombol Simpan, Ubah, dan Buang.
-3. Setelah dipilih, kembali ke item yang tersisa. Jika tinggal satu, tampilkan sebagai pop up satu tugas.
-4. Item yang diabaikan menjadi Menunggu review.
-
-| Keadaan | Aturan |
+| Status | Ikon SF Symbols |
 | --- | --- |
-| Ada item yang ambigu | Simpan semua tidak menyimpannya. Pertanyaannya tampil setelah itu. Jika diabaikan, tetap Menunggu review |
-| Lebih dari 4 item | Tampilkan 4 dulu, dengan teks “4 dari 7 tugas”. Simpan semua hanya menyimpan yang terlihat, lalu sisanya muncul |
+| Diproses | `ellipsis.circle` |
+| Gagal dibaca | `exclamationmark.circle` |
+| Selesai | `checkmark.circle` |
 
-Tidak ada tombol “Buang semua”. Angka 4 adalah perkiraan awal dari batas tinggi 400 pt. Uji di iPhone dengan ukuran teks yang diperbesar.
+### Logo dan ikon aplikasi
 
-Tombol Ubah, untuk satu maupun beberapa tugas:
+Secarik kertas dengan huruf **Q**. Sudut kanan bawah kertas terlipat, dan lipatannya menjadi ekor Q. Warnanya hanya hitam, putih, dan abu-abu, tanpa teks lain.
 
-| Cara menangkap | Yang terjadi |
+```svg
+<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+  <rect width="100" height="100" fill="#111111"/>
+  <path d="M20 18h60v40L58 80H20z" fill="#FFFFFF"/>
+  <path d="M80 58 58 80V62q0-4 4-4z" fill="#9A9AA0"/>
+  <circle cx="48" cy="47" r="15" fill="none" stroke="#111111" stroke-width="9"/>
+</svg>
+```
+
+Jangan membulatkan sudut luarnya, karena iOS melakukannya sendiri.
+
+## Do's and Don'ts
+
+- Pakai balon kutipan hanya untuk teks yang benar-benar berasal dari sumber.
+- Uji setiap layar di mode terang, mode gelap, dan ukuran teks terbesar.
+- Jangan menambah warna lain, termasuk untuk logo.
+- Jangan memakai gradien, ilustrasi, emoji sebagai ikon, atau kilau khas AI.
+- Jangan memakai warna untuk menandai prioritas. Qleer tidak punya prioritas.
+- Jangan menambah lingkaran centang di baris daftar. PRD menempatkan Selesai di Detail tugas dan notifikasi.
+- Jangan meniru warna, ikon, atau logo aplikasi di daftar referensi.
+
+## Referensi
+
+| Referensi | Yang dipelajari |
 | --- | --- |
-| Share | Mengubah langsung di lembar Share |
-| Double tap | Mengubah di pop up, tanpa membuka Qleer. Tanggal, jam, jenis, dan waktu pengingat memakai tombol pilihan. Judul diketik di kotak ketik iOS |
-
-Untuk mengetik judul, tombolnya menjalankan App Intent yang meminta nilai. Kolom ketik tidak dipasang langsung di snippet. Uji ini lebih awal di iPhone. **Hanya jika ujinya gagal**, mengubah judul membuka Detail tugas di Qleer.
-
-### 3.2 Daftar tugas
-
-FR-08, FR-15
-
-- Kolom cari. Pencarian mencakup judul, catatan, dan teks dari gambar.
-- Item bertanggal, urut dari waktu terdekat.
-- Kelompok “Tanpa tenggat” untuk item tanpa tanggal.
-- Penanda “Menunggu review” pada item yang belum dikonfirmasi.
-- Tidak ada skor, prioritas, atau saran tugas mana yang dikerjakan dulu.
-
-Capture yang belum terbaca tampil paling atas, dengan penanda “Diproses” atau “Gagal dibaca”. Yang gagal punya tombol Coba lagi, Isi manual, dan Buang. Untuk capture yang hanya berisi tautan, Coba lagi tidak ditampilkan (FR-19).
-
-- **Tombol “+”** membuka tempat menempel atau mengetik teks. Hasilnya diproses seperti capture lain dan tampil di pop up yang sama (FR-14).
-- **Izin notifikasi ditolak:** tampilkan peringatan di bagian atas, dengan tombol ke Pengaturan iPhone (FR-06).
-- **Kelompok “Selesai”** ada di bagian bawah dan tertutup sampai diketuk **[Tafsir]**. Tugas di dalamnya bisa dibatalkan atau dihapus (FR-08).
-- **Selesai pada tugas Menunggu review** langsung menjadikannya Selesai. Jika dibatalkan, tugas menjadi Aktif, karena menekan Selesai dianggap sudah mengonfirmasi tugasnya **[Tafsir]** (FR-11).
-
-### 3.3 Detail tugas
-
-FR-09, FR-10, FR-12, FR-17
-
-- Judul, jenis, waktu, dan catatan. Judul, jenis, dan waktu bisa diubah.
-- Sumber asli, berupa pesan atau gambar yang bisa dibuka.
-- Jadwal pengingat, bisa diubah.
-- Tombol Selesai dan Hapus.
-
-Mengubah waktu selalu menjadwalkan ulang pengingatnya.
-
-### 3.4 Perkenalan
-
-FR-07, US-09
-
-1. Cara mengaktifkan penangkapan.
-2. Pilihan jam senggang: pagi 08.00, siang 13.00, sore 16.00, atau malam 19.00. Jika tidak dipilih, pakai malam.
-3. Izin notifikasi.
-4. Persetujuan privasi. Jelaskan bahwa nama dan isi obrolan masih bisa ikut terkirim ke AI.
-
-### 3.5 Pengaturan
-
-FR-12, US-09
-
-Jam senggang, status izin, penjelasan data yang dikirim, hapus semua gambar, dan hapus semua data.
-
-### 3.6 Pengingat (notifikasi)
-
-FR-06, FR-11
-
-- Tombol **Selesai**: membatalkan pengingat lain milik tugas itu.
-- Tombol **Tunda**: 1 jam lagi, atau besok pukul 08.00. Sembunyikan pilihan yang melewati tenggat. Jika tenggat kurang dari 1 jam lagi, Tunda tidak muncul.
-- Label “belum dikonfirmasi” selama statusnya Menunggu review.
-- Notifikasi Time Sensitive hanya untuk tenggat kurang dari 1 jam.
-
-## 4. Teks antarmuka
-
-Pakai teks ini persis seperti di PRD:
-
-`tertangkap` · `Simpan` · `Ubah` · `Buang` · `Simpan semua` · `Selesai` · `Tunda` · `Hapus` · `Coba lagi` · `Isi manual` · `Menunggu review` · `belum dikonfirmasi` · `Tanpa tenggat`
-
-| Keadaan | Contoh tampilan |
-| --- | --- |
-| Tanggal ada, jam tidak ada | “Jumat, jam belum diketahui”, dengan tombol untuk mengisinya |
-| Waktu perkiraan | “sekitar 18.30” |
-
-Teks lain yang dibutuhkan harus singkat, berbahasa Indonesia, dan tidak menyuruh pengguna memprioritaskan sesuatu. Sebutkan teks baru itu saat melaporkan pekerjaan.
-
-## 5. Status
-
-| Dari | Ke | Pemicu |
-| --- | --- | --- |
-| Diproses | Menunggu review | AI berhasil |
-| Diproses | Gagal dibaca | AI gagal, offline, atau hanya berisi tautan |
-| Gagal dibaca | Diproses | Coba lagi |
-| Gagal dibaca | Menunggu review | Isi manual |
-| Gagal dibaca | Dihapus | Buang |
-| Menunggu review | Aktif | Simpan |
-| Menunggu review | Selesai | Tandai selesai |
-| Menunggu review | Dihapus | Buang |
-| Aktif | Selesai | Tandai selesai |
-| Selesai | Aktif | Dibatalkan |
-| Aktif | Dihapus | Hapus |
-| Selesai | Dihapus | Hapus |
-
-Perpindahan yang tidak ada di tabel ini tidak boleh dibuat.
-
-Keenam status itu tersimpan di dua entitas:
-
-| Status di PRD bagian 8 | Disimpan sebagai |
-| --- | --- |
-| Diproses | `CAPTURE.status = diproses` |
-| Gagal dibaca | `CAPTURE.status = gagal` |
-| Menunggu review | `TUGAS.status = review` |
-| Aktif | `TUGAS.status = aktif` |
-| Selesai | `TUGAS.status = selesai` |
-| Dihapus | Datanya dihapus, karena ERD tidak punya nilai status ini **[Tafsir]** |
-
-## 6. Data
-
-Pakai empat entitas ini. Jangan menambah entitas atau kolom tanpa persetujuan.
-
-| Entitas | Kolom |
-| --- | --- |
-| CAPTURE | `id`, `waktu_tangkap`, `cara` (share, double tap, manual), `sumber` (whatsapp, instagram, lms, lain), `teks_mentah`, `catatan`, `status` (diproses, berhasil, gagal) |
-| TUGAS | `id`, `capture_id`, `judul`, `jenis` (tugas, acara), `catatan`, `tenggat`, `waktu_mulai`, `punya_jam`, `waktu_perkiraan`, `kutipan_asal`, `status` (review, aktif, selesai), `hasil_ai_awal` |
-| LAMPIRAN | `id`, `capture_id`, `jenis` (gambar, tautan), `lokasi_berkas` atau `url`, `teks_ocr` |
-| PENGINGAT | `id`, `tugas_id`, `waktu_kirim`, `jenis` (saran, diubah pengguna, tunda), `status` (terjadwal, terkirim, batal) |
-
-- Satu CAPTURE punya nol atau lebih TUGAS dan LAMPIRAN. Satu TUGAS punya nol atau lebih PENGINGAT.
-- `hasil_ai_awal` diisi sekali dari jawaban pertama AI, lalu tidak diubah.
-- Jam senggang disimpan sebagai pengaturan aplikasi.
-- Tidak ada entitas pengguna dan tidak ada akun. Data hanya ada di satu iPhone.
-
-**Jenis item:**
-
-- **Tugas:** hal yang perlu dikerjakan. Informasi tanpa tanggal juga disimpan sebagai tugas tanpa tenggat.
-- **Acara:** hal yang punya waktu mulai. Tugas memakai `tenggat`, dan acara memakai `waktu_mulai` **[Tafsir]**.
-
-### Acara dengan batas daftar
-
-Batas daftar dan acaranya disimpan sebagai dua TUGAS dari CAPTURE yang sama, tanpa kolom baru. Setiap item hanya punya satu waktu, jadi satu `punya_jam` dan satu `waktu_perkiraan` sudah cukup. Menekan Selesai setelah mendaftar juga tidak membatalkan pengingat acaranya.
-
-| Batas daftar | Hasil |
-| --- | --- |
-| Belum lewat | Tugas “Daftar: [nama acara]” dan acaranya, dalam satu pop up dengan “Simpan semua” |
-| Sudah lewat | Acara saja. Batasnya masuk ke catatan, dan pop up memperingatkan bahwa pendaftaran sudah ditutup |
-| Tidak disebut | Acara saja |
-
-- Sudah lewat atau belum diperiksa oleh kode, bukan oleh AI **[Tafsir]**.
-- Jam selesai masuk ke catatan, karena ERD tidak punya kolomnya.
-
-Contoh dari poster nyata: kunjungan perusahaan 30 September 2026, 10.00–12.00 WIB, batas pendaftaran 20 September 2026 tanpa jam. Jam senggang malam.
-
-| Ditangkap | Item | Pengingat |
-| --- | --- | --- |
-| 10 Sep 10.00 | Tugas: daftar, 20 Sep, jam belum diketahui | 17 Sep 19.00, 19 Sep 19.00, 20 Sep 08.00 |
-| 10 Sep 10.00 | Acara: 30 Sep 10.00 | 27 Sep 19.00, 29 Sep 19.00, 30 Sep 08.00 |
-| 25 Sep 10.00 | Acara saja, dengan peringatan pendaftaran ditutup | 29 Sep 19.00, 30 Sep 08.00 |
-
-## 7. Pengingat
-
-Aturan lengkap ada di PRD bagian 7. Periksa dengan urutan ini, lalu berhenti pada baris pertama yang cocok. Urutannya **[Tafsir]**, sedangkan isinya dari PRD.
-
-| No. | Keadaan | Pengingat |
-| --- | --- | --- |
-| 1 | Tanggal tidak ditemukan | Tidak ada |
-| 2 | Sudah lewat | Tidak ada, tampilkan peringatan |
-| 3 | Hari ini, tanpa jam | Tanyakan jamnya. Jika tidak dijawab: pukul 15.00, atau segera jika sudah lewat |
-| 4 | Kurang dari 2 jam lagi | Segera |
-| 5 | Hari ini | 2 jam sebelum tenggat |
-| 6 | Besok sampai 7 hari lagi | Sehari sebelumnya, dan hari H |
-| 7 | Lebih dari 7 hari lagi | 3 hari sebelumnya, sehari sebelumnya, dan hari H |
-
-- Pengingat sebelum hari H memakai jam senggang.
-- Pengingat hari H pukul 08.00. Jika tenggatnya sebelum pukul 10.00, pakai 2 jam sebelum tenggat.
-- Waktu yang sudah lewat tidak dijadwalkan.
-- Tenggat tanpa jam baru dianggap lewat setelah harinya berakhir.
-- Untuk acara, waktu mulai diperlakukan seperti tenggat. Jika ada batas pendaftaran, keduanya diingatkan (cara menyimpannya di bagian 6).
-- Jika ambigu dan belum dijawab, pakai kemungkinan yang paling awal.
-
-### Kasus uji
-
-Kasus 1–3 berasal dari PRD. Kasus 4–8 diturunkan dari aturannya.
-
-| No. | Ditangkap | Isi | Jam senggang | Pengingat |
-| --- | --- | --- | --- | --- |
-| 1 | Senin | “Bab 2 kumpulin Jumat” | Pagi | Kamis 08.00, Jumat 08.00 |
-| 2 | Senin | “Bab 2 kumpulin Jumat” | Malam | Kamis 19.00, Jumat 08.00 |
-| 3 | Senin 10.00 | “Kumpulkan nanti jam 5 sore” | Bebas | Senin 15.00 |
-| 4 | Senin 20.00 | Tenggat Selasa 07.00 | Malam | Selasa 05.00 |
-| 5 | Senin 10.00 | Tenggat Senin 11.00 | Bebas | Segera |
-| 6 | Senin 16.00 | Tenggat hari ini, jam tidak dijawab | Bebas | Segera |
-| 7 | Senin | Tenggat Rabu minggu depan, tanpa jam | Malam | Minggu 19.00, Selasa 19.00, Rabu 08.00 |
-| 8 | Rabu, 30 Sep 2026 | Poster acara Sabtu, 3 Okt, 09.30 s/d selesai | Malam | 2 Okt 19.00, 3 Okt 07.30 |
-
-Kasus 8 berasal dari poster nyata. Jam selesainya tidak disebut, jadi tidak boleh dikarang.
-
-### Capture yang belum terbaca (FR-18)
-
-Tujuannya: capture yang dibuat offline atau gagal dibaca tetap diingatkan, walau Qleer tidak dibuka lagi.
-
-**Pop up tetap tampil saat offline atau AI gagal.** OCR berjalan di iPhone, jadi teksnya tetap terbaca. Isi yang pasti saja, dan kosongkan yang butuh AI.
-
-| Bagian pop up | Saat offline atau AI gagal |
-| --- | --- |
-| Teks asli | Dari pesan atau hasil OCR |
-| Judul | Sementara, diambil dari kalimat pertama. Bisa diubah |
-| Tanggal dan jam | Kosong, dengan tombol untuk mengisinya. **Jangan menebak** |
-| Tombol | Coba lagi, Isi manual, Buang |
-
-- Jika tanggal diisi manual, pakai aturan pengingat biasa. AI tidak boleh menimpa isian pengguna saat internet kembali.
-- Jika pop up diabaikan, notifikasi cadangan di bawah ini berlaku.
-- Jangan mengenali tanggal dengan aturan sendiri tanpa AI. Itu di luar versi pertama.
-
-**Aturan notifikasi cadangan:**
-
-1. Saat menangkap, simpan isi mentah, lalu jadwalkan notifikasi cadangan 15 menit kemudian.
-2. Jika AI berhasil atau pengguna mengisi manual, batalkan cadangan dan pakai aturan pengingat biasa. Jika capture dibuang, batalkan cadangannya.
-3. Jika offline, kirim ulang saat internet kembali, selama iOS mengizinkan. Jangan mengandalkan ini saja, karena iOS menghentikannya jika aplikasi ditutup paksa.
-4. Jika masih belum terbaca setelah notifikasi pertama, ingatkan sekali lagi pada jam senggang berikutnya, lalu berhenti.
-
-| Bagian | Aturan |
-| --- | --- |
-| Isi, satu capture | “Belum terbaca: ‘Kumpulkan nanti jam 5 sore…’”, memakai teks yang sudah disamarkan |
-| Isi, beberapa capture | Satu notifikasi gabungan, misalnya “3 capture belum dibaca” |
-| Capture baru saat cadangan sudah terjadwal | Ikut dihitung, tanpa menunda jadwal yang ada **[Tafsir]** |
-| Saat diketuk | Membuka Daftar tugas |
-| Penyimpanan | Tidak masuk PENGINGAT, karena belum ada tugasnya. Tidak perlu kolom baru **[Tafsir]** |
-
-| Ditangkap | Keadaan | Jam senggang | Notifikasi cadangan |
-| --- | --- | --- | --- |
-| Senin 10.00 | Offline sampai besok | Malam | Senin 10.15, Senin 19.00 |
-| Senin 18.50 | Offline sampai lusa | Malam | Senin 19.05, Selasa 19.00 |
-| Senin 10.00 | AI berhasil pukul 10.05 | Bebas | Tidak ada |
-| Senin 10.00 | Offline, tanggal diisi manual di pop up | Bebas | Tidak ada |
-
-Batas yang diterima: tenggat kurang dari 15 menit lagi masih bisa terlewat saat offline. Angka 15 menit adalah perkiraan awal. Munculnya notifikasi setelah aplikasi ditutup paksa harus diuji di iPhone.
-
-### Batas notifikasi iOS
-
-iOS diperkirakan membatasi 64 notifikasi terjadwal per aplikasi. Laporan tentang notifikasi mana yang dibuang saat melewati batas saling bertentangan, jadi Qleer tidak boleh melewatinya.
-
-Pasang paling banyak 60 pengingat, dengan urutan ini:
-
-1. Pengingat dengan jenis tunda.
-2. Pengingat terakhir setiap item, mulai dari yang terdekat.
-3. Pengingat lainnya, mulai dari yang terdekat.
-
-- Empat tempat sisanya untuk notifikasi cadangan dan ruang aman.
-- Semua pengingat tetap tersimpan di PENGINGAT. Status `terjadwal` mencakup yang masih menunggu tempat **[Tafsir]**.
-- Hitung ulang setiap kali pengguna menangkap sesuatu, menekan Selesai atau Tunda, mengubah atau menghapus item, atau membuka Qleer.
-- Hitung dari PENGINGAT, bukan dari daftar notifikasi iOS **[Tafsir]**.
-- Jangan mengandalkan penyegaran latar belakang, karena waktunya tidak dijamin.
-
-| Keadaan, tanpa pengingat tunda | Yang dipasang |
-| --- | --- |
-| 10 item, masing-masing 3 pengingat | Semua 30 |
-| 30 item, masing-masing 3 pengingat | 30 pengingat terakhir, ditambah 30 lainnya yang terdekat |
-| 70 item, masing-masing 1 pengingat | 60 yang terdekat, 10 menunggu tempat |
-
-Batas yang diterima: jika lebih dari 60 item bertanggal aktif, item terjauh belum punya pengingat sampai ada tempat dan daftarnya dihitung ulang. Uji di iPhone: berapa batasnya, dan apakah lembar Share dan Qleer berbagi batas yang sama.
-
-## 8. AI
-
-**Masukan:** hanya teks yang sudah disamarkan, ditambah waktu tangkap sebagai acuan “besok” atau “Jumat” **[Tafsir]**. Gambar tidak pernah dikirim.
-
-**Keluaran untuk setiap tugas:** judul, jenis, tenggat atau waktu mulai, ada atau tidaknya jam, tanda perkiraan, kutipan asal, dan catatan. Satu pesan bisa menghasilkan beberapa tugas. Jika ambigu, sertakan pilihan jawabannya.
-
-| Masukan | Hasil yang benar |
-| --- | --- |
-| “Bab 2 kumpulin Jumat jam 5 sore” | Judul, tanggal Jumat, 17.00 |
-| “Bab 2 Jumat, presentasi Senin” | Dua tugas |
-| “Bab 2 kumpulin Jumat, formatnya Times New Roman 12” | Satu tugas, format masuk ke catatan |
-| “Abis magrib” | Sekitar 18.30, ditandai perkiraan |
-| Pesan tanpa tanggal | Tugas tanpa tenggat |
-
-- Periksa jawaban AI sebelum dipakai. Jawaban yang tidak bisa dibaca dianggap gagal **[Tafsir]**.
-- Target: tanggal dan jam benar pada minimal 90 dari 100 kalimat uji.
-
-## 9. Teknologi
-
-| Kebutuhan | Teknologi | Ditulis dengan |
-| --- | --- | --- |
-| Menangkap dari aplikasi lain | Share Extension | Swift |
-| Double tap | Back Tap dan Pintasan | Swift (App Intents) |
-| Pop up dari double tap | App Intents, snippet interaktif | Swift |
-| Membaca teks gambar | Vision | Bawaan iOS |
-| Menyamarkan data | NSDataDetector, ditambah aturan sendiri untuk OTP dan rekening | Bawaan iOS |
-| Pengingat | User Notifications, tanpa server | Bawaan iOS |
-| Mencari | Core Spotlight | Bawaan iOS |
-| Berbagi data Share dan aplikasi | App Group | Bawaan iOS |
-| Daftar, detail, perkenalan, pengaturan | React Native + Expo | TypeScript **[Tafsir]** |
-
-Jangan memakai Foundation Models atau AlarmKit di versi pertama.
-
-Penyamaran tidak boleh merusak tanggal dan jam. Angka seperti “17.00” atau “2026” mirip OTP, jadi uji keduanya bersamaan.
-
-## 10. Tampilan visual
-
-PRD tidak menentukan warna merek, logo, font, atau ikon (TB-12). Desain langsung ke UI/UX tanpa wireframe terpisah, jadi arah visual diputuskan paling awal. Sampai diputuskan:
-
-- pakai komponen, warna, dan font bawaan iOS;
-- jangan membuat palet, logo, ilustrasi, atau animasi sendiri.
-
-Aturan sementara ini sejalan dengan PRD bagian 11, yang mendahulukan fitur bawaan iOS.
-
-## 11. Belum diputuskan
-
-Jika pekerjaan menyentuh salah satu hal ini, **berhenti dan tanyakan**. Setelah diputuskan, pindahkan jawabannya ke bagian terkait dan hapus barisnya.
-
-| ID | Pertanyaan | Kenapa penting | Terkait |
-| --- | --- | --- | --- |
-| TB-05 | Share atau double tap yang dibangun lebih dulu? | Ditentukan lewat uji Pintasan. Hasilnya juga menentukan apakah iOS 26 tetap dibutuhkan | FR-01, FR-05 |
-| TB-07 | Jika satu gambar dipakai beberapa tugas, apa yang terjadi pada gambarnya saat satu tugas dihapus? | Gambar milik capture, bukan milik tugas | FR-12 |
-| TB-09 | Di mana pilihan jawaban yang ambigu disimpan jika belum dijawab? | ERD tidak punya kolomnya | FR-16 |
-| TB-11 | Penyedia AI mana yang dipakai, dan di mana kuncinya disimpan? | Kunci di dalam aplikasi bisa diambil orang lain | FR-04 |
-| TB-12 | Warna, logo, dan ikon Qleer | Tidak ada di PRD. Diputuskan di awal desain UI/UX | Semua layar |
-| TB-13 | Penyimpanan lokal apa yang dipakai, dan di folder mana kode dibuat? | Memengaruhi struktur proyek. Penyimpanan harus bisa dibaca Share dan aplikasi lewat App Group | FR-01 |
-
-Pencatatan pemakaian atau analitik juga tidak ada di PRD. Jangan menambahkannya kecuali diminta.
-
-## 12. Peta FR
-
-| FR | Bagian di dokumen ini | Terhambat oleh |
-| --- | --- | --- |
-| FR-01 Menangkap | 2, 9 | TB-05, TB-13 |
-| FR-02 Membaca gambar | 2, 9 | |
-| FR-03 Menyamarkan data | 2, 9 | |
-| FR-04 Mengisi otomatis | 6, 8 | TB-11 |
-| FR-05 Pop up | 3.1 | TB-05 |
-| FR-06 Pengingat tanpa membuka aplikasi | 2, 3.2, 3.6, 7 | |
-| FR-07 Saran waktu | 7 | |
-| FR-08 Daftar tugas | 3.2 | |
-| FR-09 Sumber asli | 3.3 | |
-| FR-10 Mengubah tugas | 3.3 | |
-| FR-11 Selesai dan Tunda | 3.2, 3.6 | |
-| FR-12 Menghapus | 3.3, 3.5 | TB-07 |
-| FR-13 Beberapa tugas | 3.1, 6, 8 | |
-| FR-14 Teks tempel atau ketik | 2, 3.2 | |
-| FR-15 Mencari | 3.2, 9 | |
-| FR-16 Bertanya jika ambigu | 3.1, 8 | TB-09 |
-| FR-17 Mengubah pengingat | 3.1, 3.3 | |
-| FR-18 Offline atau AI gagal | 3.1, 3.2, 7 | |
-| FR-19 Hanya berisi tautan | 3.1, 3.2 | |
+| [Things 3](https://github.com/Meliwat/awesome-ios-design-md/tree/main/design-md/productivity/things-3) | Ruang kosong yang lega |
+| [Apple Notes](https://github.com/Meliwat/awesome-ios-design-md/tree/main/design-md/productivity/apple-notes) | Terasa bawaan iPhone, dan pembanding langsung untuk kecepatan mencatat |
+| [Todoist](https://github.com/Meliwat/awesome-ios-design-md/tree/main/design-md/productivity/todoist) | Kepadatan baris tugas, tanpa warna prioritasnya |
+| [Structured](https://apps.apple.com/us/app/structured-daily-planner/id1499198946) | Waktu yang mudah dipindai |
+| [Apple HIG](https://developer.apple.com/design/human-interface-guidelines) | Dasar semua komponen, terutama [snippet](https://developer.apple.com/design/human-interface-guidelines/snippets) |

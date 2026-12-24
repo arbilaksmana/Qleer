@@ -19,17 +19,17 @@ AI hanya membantu memahami. Pengguna yang memutuskan.
 
 ## Status
 
-Belum ada kode. Posisi terakhir ada di [`SESSION.md`](SESSION.md).
+Dokumen produk dan desain sudah final. Belum ada kode. Posisi terakhir ada di [`SESSION.md`](SESSION.md).
 
-**Platform:** iPhone 11 atau lebih baru dengan minimal iOS 26. Dibuat dengan React Native + Expo, serta Swift untuk lembar Share dan pop up.
+**Platform:** iPhone 11 atau lebih baru dengan minimal iOS 26. Dibuat dengan React Native + Expo, serta Swift untuk lembar Share dan pop up. Versi pertama hanya untuk Agung dan Abenk.
 
 ## Dokumen
 
 | File | Fungsi |
 | --- | --- |
-| [`PRD Qleer.md`](PRD%20Qleer.md) | **Sumber kebenaran** kebutuhan produk |
+| [`PRD Qleer.md`](PRD%20Qleer.md) | **Sumber kebenaran**: semua aturan produk |
 | [`PRD Qleer.pdf`](PRD%20Qleer.pdf) | Isi yang sama, dengan diagram bergambar |
-| [`DESIGN.md`](DESIGN.md) | Terjemahan PRD ke layar, status, data, dan aturan pengingat |
+| [`DESIGN.md`](DESIGN.md) | Aturan visual: warna, font, jarak, dan komponen |
 | [`AGENTS.md`](AGENTS.md) | Aturan kerja untuk AI coding agent |
 | [`SESSION.md`](SESSION.md) | Posisi terakhir dan langkah berikutnya |
 

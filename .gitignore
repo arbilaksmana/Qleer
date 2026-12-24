@@ -11,9 +11,9 @@ ios/Pods/
 *.p12
 *.mobileprovision
 
-# Data fixture mentah (gambar/screenshot berisi data pihak ketiga)
-docs/validation/fixtures-raw/
-docs/validation/interviews/*raw*
+# Data uji mentah (gambar/screenshot dan wawancara berisi data pihak ketiga)
+**/fixtures-raw/
+**/interviews/*raw*
 
 # OS / editor
 .DS_Store

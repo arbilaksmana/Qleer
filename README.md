@@ -2,52 +2,35 @@
 
 > *Think qleerly. Act intentionally.*
 
-**AI Capture Assistant** yang membantu menangkap informasi penting, menjaga konteksnya, dan memahami apa yang perlu diperhatikan. Bukan todo list biasa, bukan kalender, bukan AI project manager.
+Qleer menangkap tugas dari layar iPhone tanpa mengetik, memahami waktunya, lalu mengingatkan pengguna sebelum terlambat.
 
 ## Masalah
 
-Informasi pekerjaan datang dari banyak sumber (WhatsApp, Instagram, LMS, email), disimpan sementara di Notes atau chat pribadi, lalu terkubur dan kehilangan konteks. Akibatnya tugas dan peluang terlewat.
+Tugas datang dari WhatsApp, Instagram, LMS, dan tempat lain saat pengguna sibuk. Mencatatnya butuh beberapa langkah, jadi ditunda, lalu tenggelam.
 
-## Pengalaman yang dituju
+## Cara kerja
 
-Saat menemukan sesuatu yang penting, user bisa menyimpannya dalam beberapa detik lewat Share. AI memahami di belakang layar, user mengonfirmasi, konteks tersimpan. Saat membuka app, user melihat "Apa yang perlu saya perhatikan?", bukan daftar perintah. AI menyarankan pemahaman; manusia yang memutuskan.
+1. Pengguna menangkap informasi lewat Share atau double tap.
+2. Qleer menyimpan isi aslinya, menyamarkan data sensitif, lalu AI membaca tugas dan waktunya.
+3. Pengingat langsung dijadwalkan.
+4. Pop up menampilkan ringkasan. Pengguna memilih Simpan, Ubah, atau Buang.
+
+AI hanya membantu memahami. Pengguna yang memutuskan.
 
 ## Status
 
-Fase 0: validasi sebelum build. Posisi terakhir dan langkah berikutnya ada di [`SESSION.md`](SESSION.md). Gate dan metrik: `docs/knowledge/validation-plan.md`.
+Belum ada kode. Posisi terakhir ada di [`SESSION.md`](SESSION.md).
 
-Platform: iOS-first, React Native + Expo (development build). Developer tunggal, ± 10 jam per minggu.
+**Platform:** iPhone 11 atau lebih baru dengan minimal iOS 26. Dibuat dengan React Native + Expo, serta Swift untuk lembar Share dan pop up.
 
-## Peta dokumen
+## Dokumen
 
 | File | Fungsi |
-|---|---|
-| `SESSION.md` | Posisi terakhir dan langkah berikutnya (selalu diperbarui di akhir sesi) |
-| `AGENTS.md` | Aturan kerja untuk AI coding agent |
-| `docs/knowledge/founder-lock.md` | **Sumber kebenaran** spesifikasi, termasuk daftar Must Have (§17) |
-| `docs/knowledge/decision-log.md` | Mengapa sebuah keputusan diambil; alternatif yang ditolak |
-| `docs/knowledge/ai-behavior.md` | Batas dan aturan perilaku AI, skema keluaran, aturan ekstraksi |
-| `docs/knowledge/validation-plan.md` | Spike, eksperimen, metrik, gate, hipotesis, risiko |
-| `docs/knowledge/user-research.md` | Riset awal (bahan bukti; n=1 founder) |
-| `docs/prd/prototype-1.md` | Hypothesis PRD untuk Prototype-1 |
-| `docs/validation/fixtures.md` | Contoh capture + ground truth untuk menguji OCR/AI |
-| `docs/validation/spike-log.md` | Hasil uji S1–S8 |
-| `docs/validation/interviews/` | Catatan wawancara masalah |
-| `docs/archive/` | Arsip v1.0 dan v1.1 yang sudah digabung. Bukan acuan |
+| --- | --- |
+| [`PRD Qleer.md`](PRD%20Qleer.md) | **Sumber kebenaran** kebutuhan produk |
+| [`PRD Qleer.pdf`](PRD%20Qleer.pdf) | Isi yang sama, dengan diagram bergambar |
+| [`DESIGN.md`](DESIGN.md) | Terjemahan PRD ke layar, status, data, dan aturan pengingat |
+| [`AGENTS.md`](AGENTS.md) | Aturan kerja untuk AI coding agent |
+| [`SESSION.md`](SESSION.md) | Posisi terakhir dan langkah berikutnya |
 
-Jika dokumen bertentangan: Founder Lock → Decision Log → dokumen pendukung. README hanya ringkasan.
-
-## Struktur folder
-
-```
-qleer/
-├── README.md
-├── SESSION.md
-├── AGENTS.md
-├── docs/
-│   ├── knowledge/
-│   ├── prd/
-│   ├── validation/
-│   └── archive/
-└── app/            ← kode (dibuat setelah Spike 0)
-```
+Jika dokumen bertentangan, PRD yang berlaku.

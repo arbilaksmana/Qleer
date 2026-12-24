@@ -1,33 +1,35 @@
 # SESSION.md: Posisi Terakhir
 
-**Diperbarui:** 1 Oktober 2026 (setelah audit dokumen)
+**Diperbarui:** 24 Desember 2026
 
-> Timpa file ini di akhir setiap sesi kerja (jangan menambah di bawah). Maksimal satu layar. Hanya posisi dan langkah berikutnya. Spesifikasi ada di `docs/knowledge/`, riwayat keputusan di `decision-log.md` dan git, hasil uji di `docs/validation/spike-log.md`.
+> Timpa file ini di akhir setiap sesi kerja. Maksimal satu layar. Isinya hanya posisi dan langkah berikutnya, bukan spesifikasi.
 
 ## Fase
 
-Fase 0: validasi sebelum build. Spike 0 dan wawancara belum dimulai.
+Sebelum membangun. Belum ada kode, dan belum ada uji di iPhone.
 
 ## Terakhir dikerjakan
 
-- Dokumen spesifikasi v1.1 dirapikan menjadi struktur `docs/` (arsip v1.0 di `docs/archive/`).
-- Nama produk ditetapkan: **Qleer** (Decision 33).
-- Audit dokumen: rujukan antar-dokumen bersih; 4 celah kecil ditutup (aturan reminder yang waktunya lewat, cakupan Attention, kriteria onboarding, mitigasi kunci API).
-- PRD Prototype-1 diperluas menjadi rinci (user story, spesifikasi layar, FR + AC, kontrak AI, instrumentasi, uji, risiko). Kerangka sudah disetujui; **rincian v2 menunggu tinjauan**, terutama §19 (asumsi A1–A15).
-- Temuan baru: O7 (kapan pemrosesan berjalan jika app tidak dibuka) dan O8 (kanal log tanpa backend); keduanya ditambahkan ke Founder Lock §21.
+- PRD Qleer versi 6 masuk ke repo (MD dan PDF) dan menjadi sumber kebenaran.
+- Dokumen lama di `docs/` dan folder `app/` yang kosong dihapus karena bertentangan dengan PRD atau tidak terpakai. Isinya masih ada di riwayat git, commit `8824286`.
+- `AGENTS.md` dan `README.md` disesuaikan dengan PRD, dan `DESIGN.md` ditambahkan.
 
 ## Sedang berjalan / terhambat
 
-Tidak ada.
+Beberapa FR belum bisa dibangun penuh karena keputusannya belum ada. Daftarnya di `DESIGN.md` bagian 11.
 
-## Langkah berikutnya (usulan, pilih satu untuk memulai)
+## Langkah berikutnya
 
-1. Tinjau `docs/prd/prototype-1.md` §19 (asumsi A1–A15): setujui atau ubah.
-   Lalu kumpulkan fixture tambahan dari capture nyata Anda (target 20; baru F1 dan F2); dipakai S3 dan S6.
-2. Mulai wawancara masalah (5–8 orang; tidak menunggu prototipe): rekrut dan jadwalkan.
-3. Mulai Spike 0: S1/S2 (Share Extension, paling berisiko) dan S8 (Apple Developer Program/EAS, verifikasi akun mungkin butuh waktu).
+1. Putuskan hal terbuka di `DESIGN.md` bagian 11, mulai dari TB-01 sampai TB-04.
+2. Jalankan uji Pintasan untuk memilih Share atau double tap (TB-05).
+3. Uji asumsi di PRD bagian 14 pada iPhone sebelum membangun fitur. Yang pertama: pengingat muncul tanpa membuka Qleer.
 
-## Pertanyaan terbuka
+## Hasil uji asumsi (PRD bagian 14)
 
-- O1–O8 di `docs/knowledge/founder-lock.md` §21 (penyedia AI, anggaran Apple Developer, batas waktu Prototype-1, login iCloud, gambar ke AI, review keputusan PROVISIONAL, kapan pemrosesan berjalan, kanal log).
-- Ketersediaan nama Qleer (App Store, domain, merek) belum dicek (Decision 33).
+| Asumsi | Status | Hasil |
+| --- | --- | --- |
+| Pengingat terjadwal tanpa membuka Qleer | Belum diuji | |
+| Lembar Share dan pop up Swift berjalan di proyek Expo | Belum diuji | |
+| Vision akurat untuk teks bahasa Indonesia | Belum diuji | |
+| Ringkasan tampil dalam 3 detik | Belum diuji | |
+| 90 dari 100 kalimat uji terbaca benar | Belum diuji | |

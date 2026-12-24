@@ -10,11 +10,9 @@ Sebelum membangun. Belum ada kode, dan belum ada uji di iPhone.
 
 ## Terakhir dikerjakan
 
-- PRD Qleer versi 6 masuk ke repo (MD dan PDF) dan menjadi sumber kebenaran.
-- Dokumen lama di `docs/` dan folder `app/` yang kosong dihapus karena bertentangan dengan PRD atau tidak terpakai. Isinya masih ada di riwayat git, commit `8824286`.
-- `AGENTS.md` dan `README.md` disesuaikan dengan PRD, dan `DESIGN.md` ditambahkan.
-- TB-01, TB-02, TB-03, TB-04, dan TB-08 disetujui Agung dan dicatat di `DESIGN.md`. Kelimanya **belum boleh dibangun** sampai Abenk setuju.
-- `PRD Qleer.md` dinaikkan ke versi 7 sebagai draf dengan kelima keputusan itu, termasuk FR-18 dan FR-19. `PRD Qleer.pdf` masih versi 6.
+- PRD Qleer versi 7 disetujui Agung dan Abenk, dan menjadi sumber kebenaran (MD dan PDF).
+- Yang baru di versi 7: capture saat offline atau AI gagal (FR-18), capture yang hanya berisi tautan (FR-19), acara dengan batas daftar menjadi dua item, batas 60 pengingat, dan mengelola beberapa tugas di pop up. Aturan rincinya ada di `DESIGN.md`.
+- Dokumen lama di `docs/` dan folder `app/` yang kosong sudah dihapus. Isinya masih ada di riwayat git, commit `8824286`.
 
 ## Sedang berjalan / terhambat
 
@@ -22,9 +20,9 @@ Beberapa FR belum bisa dibangun penuh karena keputusannya belum ada. Daftarnya d
 
 ## Langkah berikutnya
 
-1. Minta Abenk meninjau PRD versi 7. Setelah setuju: ubah status PRD, buat ulang PDF dan diagramnya, lalu hapus tanda “belum boleh dibangun” di `DESIGN.md`.
-2. Jalankan uji Pintasan untuk memilih Share atau double tap (TB-05).
-3. Uji asumsi di PRD bagian 14 pada iPhone sebelum membangun fitur. Yang pertama: pengingat muncul tanpa membuka Qleer. Uji juga mengetik judul dari pop up double tap.
+1. Jalankan uji Pintasan untuk memilih Share atau double tap (TB-05).
+2. Uji asumsi di PRD bagian 14 pada iPhone sebelum membangun fitur. Yang pertama: pengingat muncul tanpa membuka Qleer, lalu mengetik judul dari pop up double tap.
+3. Putuskan hal lain di `DESIGN.md` bagian 11 sebelum mengerjakan FR yang terkait.
 
 ## Hasil uji asumsi (PRD bagian 14)
 

@@ -1,6 +1,6 @@
 # PRD Qleer
 
-**Status:** versi 7, draf. Disetujui Agung, menunggu persetujuan Abenk. Versi terakhir yang disetujui keduanya adalah versi 6, 24 Desember 2026.
+**Status:** versi 7, disetujui Agung dan Abenk pada 24 Desember 2026.
 
 Dokumen ini hanya membahas produk.
 
